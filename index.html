@@ -297,28 +297,37 @@
   </div>
   <form id="join" action="mailto:cyqlelabs@gmail.com" method="post" enctype="text/plain">
     <img class="puppet lamplighter" src="/assets/lantern/lamplighter.webp" width="300" height="292" alt="" loading="lazy">
-    <fieldset class="picks">
-      <legend>Which games?</legend>
-      <label><input type="checkbox" name="game" value="Veritas Dispatch" data-game="veritas"><img src="/assets/veritas/icon.webp" width="64" height="64" alt="">Veritas Dispatch</label>
-      <label><input type="checkbox" name="game" value="The Lantern Isles" data-game="lantern"><img src="/assets/lantern/icon.webp" width="64" height="64" alt="">The Lantern Isles</label>
-      <label><input type="checkbox" name="game" value="Prismfall" data-game="prismfall"><img src="/assets/prismfall/icon.webp" width="64" height="64" alt="">Prismfall</label>
-    </fieldset>
-    <label class="field" for="account">Your Google Play account</label>
-    <input id="account" name="account" type="email" autocomplete="email" required placeholder="name@gmail.com" aria-describedby="account-note join-status">
-    <p id="account-note" class="note">This page does not keep your address. The button opens your mail app with the request written for you.</p>
-    <p class="actions">
-      <button class="btn" type="submit">Write the email</button>
-      <button class="btn ghost" type="button" id="copy">Copy the request</button>
-    </p>
-    <p id="join-status" role="status"></p>
-    <div class="listed">
-      <h3>Already on the list?</h3>
-      <p>Open your join link with the same Google account.</p>
-      <p>
-        <a href="https://play.google.com/apps/testing/com.cyqlelabs.veritasdispatch">Join Veritas Dispatch</a>
-        <a href="https://play.google.com/apps/testing/com.cyqlelabs.lanternisles">Join The Lantern Isles</a>
-        <a href="https://play.google.com/apps/testing/com.cyqlelabs.prismfall">Join Prismfall</a>
-      </p>
+    <div class="card">
+      <svg class="run" aria-hidden="true"><rect pathLength="100"/></svg>
+      <div class="ask">
+        <fieldset class="picks">
+          <legend>Which games?</legend>
+          <label><input type="checkbox" name="game" value="Veritas Dispatch" data-game="veritas"><img src="/assets/veritas/icon.webp" width="64" height="64" alt="">Veritas Dispatch</label>
+          <label><input type="checkbox" name="game" value="The Lantern Isles" data-game="lantern"><img src="/assets/lantern/icon.webp" width="64" height="64" alt="">The Lantern Isles</label>
+          <label><input type="checkbox" name="game" value="Prismfall" data-game="prismfall"><img src="/assets/prismfall/icon.webp" width="64" height="64" alt="">Prismfall</label>
+        </fieldset>
+        <label class="field" for="account">Your Google Play account</label>
+        <input id="account" name="account" type="email" autocomplete="email" required pattern="[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" maxlength="120" placeholder="name@gmail.com" aria-describedby="account-note join-status">
+        <p id="account-note" class="note">We use your address only for the tests. To have it deleted, write to cyqlelabs@gmail.com.</p>
+        <p class="actions"><button class="btn" type="submit">Send request</button></p>
+        <p id="join-status" role="status"></p>
+        <div class="listed">
+          <h3>Already on the list?</h3>
+          <p>Open your join link with the same Google account.</p>
+          <p>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.veritasdispatch">Join Veritas Dispatch</a>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.lanternisles">Join The Lantern Isles</a>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.prismfall">Join Prismfall</a>
+          </p>
+        </div>
+      </div>
+      <div class="pass" hidden>
+        <p class="games"><img data-pass="veritas" src="/assets/veritas/icon.webp" width="64" height="64" alt="Veritas Dispatch"><img data-pass="lantern" src="/assets/lantern/icon.webp" width="64" height="64" alt="The Lantern Isles"><img data-pass="prismfall" src="/assets/prismfall/icon.webp" width="64" height="64" alt="Prismfall"></p>
+        <h3 tabindex="-1">Request received</h3>
+        <p class="told"></p>
+        <p class="postmark"><span>CyqleLabs</span><time></time></p>
+        <button type="button" class="btn ghost again">Send another request</button>
+      </div>
     </div>
   </form>
 </section>

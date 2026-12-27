@@ -225,8 +225,11 @@ html:not(.js) .shots > button { display: none; }
 .testers ol { counter-reset: n; display: grid; gap: 14px; }
 .testers ol li { counter-increment: n; position: relative; max-width: 42ch; min-height: 46px; padding: 6px 0 4px 58px; }
 .testers ol li::before { content: counter(n); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 42px; height: 42px; border: 4px solid var(--petrol); border-radius: 50%; font: 850 1.1rem/1 Anybody, sans-serif; }
-.lamplighter { z-index: -1; right: 9%; bottom: calc(100% - 16px); width: clamp(170px, 19vw, 290px); max-width: none; height: auto; transform-origin: 60% 100%; animation: sway 2.3s steps(1) infinite; }
-.testers form { display: grid; gap: 16px; align-content: start; margin-top: clamp(150px, 13vw, 200px); padding: clamp(22px, 2.6vw, 40px); border-radius: 22px; background: #fff6e0; position: relative; }
+.lamplighter { scroll-margin-top: 90px; z-index: -1; right: 9%; bottom: calc(100% - 16px); width: clamp(170px, 19vw, 290px); max-width: none; height: auto; transform-origin: 60% 100%; animation: sway 2.3s steps(1) infinite; }
+.testers form { position: relative; align-self: start; margin-top: clamp(150px, 13vw, 200px); }
+.card { position: relative; padding: clamp(22px, 2.6vw, 40px); border-radius: 22px; background: #fff6e0; color: var(--ink); }
+.ask { display: grid; gap: 16px; }
+.ask[hidden], .pass[hidden], .games [hidden] { display: none; }
 .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .picks legend, .field { font-weight: 800; margin-bottom: 10px; }
 .field { margin: 6px 0 -8px; }
@@ -239,6 +242,34 @@ html:not(.js) .shots > button { display: none; }
 #account::placeholder { color: #6f6353; }
 #join-status:empty { display: none; }
 #join-status { font-weight: 800; }
+[aria-disabled=true] { cursor: progress; }
+
+/* While a request is on its way, the red thread runs around the card */
+.run { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.run rect { x: 0; y: 0; width: 100%; height: 100%; rx: 22px; fill: none; stroke: var(--thread); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 34 66; animation: run 1.3s linear infinite paused; }
+.sending .run { opacity: 1; }
+.sending .run rect { animation-play-state: running; }
+@keyframes run { to { stroke-dashoffset: -100; } }
+
+/* It arrived: night falls, the lantern flares, and the card is now a tester's pass */
+.testers { transition: background-color .7s, color .7s; }
+.testers::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(circle at var(--flame-x, 70%) var(--flame-y, 30%), #ffcf6b, rgb(255 160 60 / .5) 9%, rgb(255 140 40 / .16) 26%, transparent 46%); opacity: 0; transition: opacity .7s; }
+.lit { background-color: var(--deep); color: #fdf3df; }
+.lit::before { opacity: 1; animation: flare 2.6s ease-in-out .7s infinite alternate; }
+.lit ol li::before { border-color: var(--lamp); }
+.lit ol li:first-child::before { content: "✓"; background: var(--lamp); color: var(--ink); }
+@keyframes flare { from { opacity: 1; } 40% { opacity: .82; } 60% { opacity: .95; } to { opacity: .78; } }
+.sparks { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.lit .card { background: radial-gradient(circle at 0 62%, transparent 15px, #fff6e0 16px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 62%, transparent 15px, #fff6e0 16px) 100% 0 / 51% 100% no-repeat; }
+.pass { display: grid; gap: 14px; justify-items: start; min-height: 330px; align-content: space-between; }
+.games { display: flex; gap: 10px; margin-bottom: 18px; }
+.games img { border-radius: 15px; }
+.pass h3 { font: 850 clamp(1.9rem, 3vw, 2.9rem)/1 Anybody, sans-serif; letter-spacing: -.02em; outline: none; }
+.told { max-width: 34ch; overflow-wrap: anywhere; }
+.postmark { position: absolute; right: clamp(14px, 2.4vw, 34px); top: 14px; display: grid; place-content: center; gap: 2px; width: 118px; height: 118px; padding: 0 15px; border: 4px solid var(--thread); outline: 2px solid var(--thread); outline-offset: -10px; border-radius: 50%; color: #a92614; font: 400 .84rem/1.15 Elite, monospace; text-align: center; transform: rotate(-13deg); mix-blend-mode: multiply; }
+[data-motion=on] .postmark { animation: postmark .4s var(--out) .3s backwards; }
+.postmark span { font-size: .84em; }
+@keyframes postmark { from { transform: rotate(14deg) scale(3.2); opacity: 0; } }
 .listed { margin-top: 10px; padding-top: 20px; border-top: 2px solid #e6cf98; display: grid; gap: 6px; }
 .listed h3 { font-size: 1.15em; line-height: 1.2; }
 .listed p:last-child { display: flex; flex-wrap: wrap; gap: 0 22px; }
@@ -278,6 +309,8 @@ footer a { display: inline-block; padding: 6px 0; }
   .bar nav a:not(.solid) { display: none; }
   .intro, .game-top, .testers { grid-template-columns: minmax(0, 1fr); }
   .testers form { margin-top: 120px; }
+  .postmark { width: 100px; height: 100px; padding: 0 11px; font-size: .74rem; }
+  .games img { width: 54px; height: 54px; }
   .prismfall::before { display: none; }
   .prismfall .game-copy { background: rgb(16 5 36 / .78); box-shadow: 0 0 34px 34px rgb(16 5 36 / .78); }
   .score { min-height: 380px; }

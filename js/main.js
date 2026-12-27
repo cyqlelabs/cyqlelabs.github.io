@@ -1,4 +1,5 @@
 import { splitTitle, startHero } from './hero.js';
+import { startJoin } from './join.js';
 import { Swarm } from './swarm.js';
 import { t } from './words.js';
 
@@ -249,41 +250,5 @@ function pull() {
 new ResizeObserver(string).observe(series);
 addEventListener('scroll', pull, { passive: true });
 
-// ---- Becoming a tester --------------------------------------------------------------------------
-const form = $('#join'), status = $('#join-status'), mail = 'cyqlelabs@gmail.com';
-$$('[data-join]').forEach(a => a.addEventListener('click', () => {
-  $$('[data-game]', form).forEach(box => { box.checked = box.dataset.game === a.dataset.join; });
-}));
-function request() {
-  const games = $$('[data-game]:checked', form).map(b => b.value);
-  if (!games.length) {
-    status.textContent = t('Choose at least one game.');
-    $('[data-game]', form).focus();
-    return null;
-  }
-  if (!form.reportValidity()) return null;
-  const list = lang => new Intl.ListFormat(lang).format(games);
-  return {
-    subject: `Tester request: ${list('en')}`, // in English for every language, so that the inbox can sort them
-    body: `${t('Please add me as a tester of {games}.', { games: list(root.lang) })}\n\n${t('My Google Play account: {account}', { account: form.account.value.trim() })}\n`,
-  };
-}
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const r = request();
-  if (!r) return;
-  location.href = `mailto:${mail}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
-  status.textContent = t('Now press Send in your mail app. If nothing opened, copy the request and mail it to {mail}.', { mail });
-});
-$('#copy').addEventListener('click', async () => {
-  const r = request();
-  if (!r) return;
-  try {
-    await navigator.clipboard.writeText(`To: ${mail}\nSubject: ${r.subject}\n\n${r.body}`);
-    status.textContent = t('Copied. Paste it into an email to {mail}.', { mail });
-  } catch {
-    status.textContent = t('Your browser blocked the copy. Write to {mail} with your Google Play account and the name of the game.', { mail });
-  }
-});
-
+startJoin(still);
 setMotion(paused);
