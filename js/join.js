@@ -33,6 +33,7 @@ export function startJoin(still) {
   const lamplighter = $('.lamplighter', form), button = $('[type=submit]', form), status = $('#join-status'), boxes = $$('[data-game]', form);
   const idle = button.textContent;
   let busy = false;
+  button.disabled = false;
 
   function setBusy(on) {
     busy = on;

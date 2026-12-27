@@ -295,7 +295,7 @@
     </ol>
     <p>Please stay in the test for at least two weeks.</p>
   </div>
-  <form id="join" action="mailto:cyqlelabs@gmail.com" method="post" enctype="text/plain">
+  <form id="join">
     <img class="puppet lamplighter" src="/assets/lantern/lamplighter.webp" width="300" height="292" alt="" loading="lazy">
     <div class="card">
       <svg class="run" aria-hidden="true"><rect pathLength="100"/></svg>
@@ -309,7 +309,8 @@
         <label class="field" for="account">Your Google Play account</label>
         <input id="account" name="account" type="email" autocomplete="email" required pattern="[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" maxlength="120" placeholder="name@gmail.com" aria-describedby="account-note join-status">
         <p id="account-note" class="note">We use your address only for the tests. To have it deleted, write to cyqlelabs@gmail.com.</p>
-        <p class="actions"><button class="btn" type="submit">Send request</button></p>
+        <p class="actions"><button class="btn" type="submit" disabled>Send request</button></p>
+        <noscript><p>This form needs JavaScript. Without it, write to cyqlelabs@gmail.com and name your games.</p></noscript>
         <p id="join-status" role="status"></p>
         <div class="listed">
           <h3>Already on the list?</h3>
