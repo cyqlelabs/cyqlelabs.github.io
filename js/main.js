@@ -1,6 +1,6 @@
 import { splitTitle, startHero } from './hero.js';
 import { startJoin } from './join.js';
-import { roll, seen, setMotion, sight, still } from './motion.js';
+import { roll, seen, sight, still } from './motion.js';
 import { Swarm } from './swarm.js';
 import { t } from './words.js';
 
@@ -221,4 +221,3 @@ new ResizeObserver(string).observe(series);
 addEventListener('scroll', pull, { passive: true });
 
 startJoin(still);
-setMotion(still());

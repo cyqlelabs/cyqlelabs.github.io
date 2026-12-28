@@ -1,4 +1,4 @@
-import { seen, setMotion, sight, still } from './motion.js';
+import { seen, sight, still } from './motion.js';
 import { Swarm } from './swarm.js';
 import { startCall, startTakeover } from './toys.js';
 import { startWheel } from './wheel.js';
@@ -26,4 +26,3 @@ startWheel(still);
 startTakeover();
 startCall(still);
 startWrite(still);
-setMotion(still());
