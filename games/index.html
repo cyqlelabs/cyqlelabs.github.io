@@ -7,13 +7,13 @@
 <meta name="description" content="CyqleLabs makes the detective gamebooks Veritas Dispatch and The Lantern Isles, and the neon shooter Prismfall. All three are in closed testing on Google Play.">
 <meta name="theme-color" content="#0d3038">
 <link rel="canonical" href="https://labs.cyqle.in/games/">
-<link rel="alternate" hreflang="en" href="https://labs.cyqle.in/games/?lang=en">
-<link rel="alternate" hreflang="es" href="https://labs.cyqle.in/games/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://labs.cyqle.in/games/?lang=pt">
-<link rel="alternate" hreflang="fr" href="https://labs.cyqle.in/games/?lang=fr">
-<link rel="alternate" hreflang="de" href="https://labs.cyqle.in/games/?lang=de">
-<link rel="alternate" hreflang="it" href="https://labs.cyqle.in/games/?lang=it">
-<link rel="alternate" hreflang="id" href="https://labs.cyqle.in/games/?lang=id">
+<link rel="alternate" hreflang="en" href="https://labs.cyqle.in/games/">
+<link rel="alternate" hreflang="es" href="https://labs.cyqle.in/es/games/">
+<link rel="alternate" hreflang="pt" href="https://labs.cyqle.in/pt/games/">
+<link rel="alternate" hreflang="fr" href="https://labs.cyqle.in/fr/games/">
+<link rel="alternate" hreflang="de" href="https://labs.cyqle.in/de/games/">
+<link rel="alternate" hreflang="it" href="https://labs.cyqle.in/it/games/">
+<link rel="alternate" hreflang="id" href="https://labs.cyqle.in/id/games/">
 <link rel="alternate" hreflang="x-default" href="https://labs.cyqle.in/games/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
@@ -39,27 +39,28 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@cyqlelabs">
 <meta name="twitter:image:alt" content="Look closer. A magnifying glass over a lamplit harbour town shows the streets of an old map.">
-<script>
-// The language: the link's (?lang=es), else the one picked before, else the first of the browser's that we have.
+<script data-english>
+// Each language has its own page. This one is English and the site's front door, so it sends visitors on to theirs: the
+// link's (?lang=es), else the one picked before, else, for those who come from elsewhere, the first of the browser's that we have.
 (() => {
-  const have = ['en', 'es', 'pt', 'fr', 'de', 'it', 'id'], root = document.documentElement;
+  const have = ['en', 'es', 'pt', 'fr', 'de', 'it', 'id'], ask = new URLSearchParams(location.search);
   const fit = tag => have.find(l => l === String(tag).toLowerCase().split('-')[0]);
+  const asked = fit(ask.get('lang')), near = document.referrer.startsWith(location.origin + '/');
   let saved;
-  try { saved = localStorage.lang; } catch { /* storage is off */ }
-  root.lang = fit(new URLSearchParams(location.search).get('lang')) ?? fit(saved) ?? navigator.languages.map(fit).find(Boolean) ?? 'en';
-  window.words = {};
-  if (root.lang === 'en') return;
-  root.classList.add('wait');
-  setTimeout(() => root.classList.remove('wait'), 3000);
-  window.words = fetch(`/lang/${root.lang}.json`, { signal: AbortSignal.timeout(2500) }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => { root.lang = 'en'; return {}; });
+  try { saved = fit(localStorage.lang); } catch { /* storage is off */ }
+  const lang = asked ?? saved ?? (near ? 'en' : navigator.languages.map(fit).find(Boolean)) ?? 'en';
+  if (lang === 'en') return;
+  ask.delete('lang');
+  document.documentElement.classList.add('wait');
+  location.replace('/' + lang + '/games/' + (String(ask) && '?' + ask) + location.hash);
 })();
 </script>
 <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/londrina-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/lantern/world.webp" as="image" media="(min-width: 481px)">
 <link rel="preload" href="/assets/lantern/world-s.webp" as="image" media="(max-width: 480px)">
-<link rel="stylesheet" href="/home.css?v=3">
-<script type="module" src="/js/main.js?v=3"></script>
+<link rel="stylesheet" href="/home.css?v=4">
+<script type="module" src="/js/main.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#games">Skip to the games</a>
@@ -77,13 +78,13 @@
   <div class="tools">
     <button type="button" class="tongue" popovertarget="tongues"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM1.8 10h16.4M10 1.5c-5 5-5 12 0 17M10 1.5c5 5 5 12 0 17"/></svg><span>Language:</span> <b>English</b></button>
     <ul id="tongues" popover>
-      <li><a href="?lang=en" hreflang="en" lang="en">English</a></li>
-      <li><a href="?lang=es" hreflang="es" lang="es">Español</a></li>
-      <li><a href="?lang=pt" hreflang="pt" lang="pt">Português</a></li>
-      <li><a href="?lang=fr" hreflang="fr" lang="fr">Français</a></li>
-      <li><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></li>
-      <li><a href="?lang=it" hreflang="it" lang="it">Italiano</a></li>
-      <li><a href="?lang=id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+      <li><a href="/games/" hreflang="en" lang="en" aria-current="true">English</a></li>
+      <li><a href="/es/games/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="/pt/games/" hreflang="pt" lang="pt">Português</a></li>
+      <li><a href="/fr/games/" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="/de/games/" hreflang="de" lang="de">Deutsch</a></li>
+      <li><a href="/it/games/" hreflang="it" lang="it">Italiano</a></li>
+      <li><a href="/id/games/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
     </ul>
   </div>
 </header>

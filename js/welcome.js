@@ -1,13 +1,10 @@
-import { seen, sight, still } from './motion.js?v=3';
-import { Swarm } from './swarm.js?v=3';
-import { startCall, startTakeover } from './toys.js?v=3';
-import { startWheel } from './wheel.js?v=3';
-import { startWrite } from './write.js?v=3';
+import { seen, sight, still } from './motion.js?v=4';
+import { Swarm } from './swarm.js?v=4';
+import { startCall, startTakeover } from './toys.js?v=4';
+import { startWheel } from './wheel.js?v=4';
+import { startWrite } from './write.js?v=4';
 
 document.documentElement.classList.add('js');
-
-// The games page opens in the language that this link asked for.
-document.querySelectorAll('a[href^="/games/"]').forEach(a => { a.search = location.search; });
 
 document.querySelectorAll('video').forEach(v => sight.observe(v));
 const night = document.querySelector('#arcade'), swarm = new Swarm(night, { crowd: 26 });

@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- Written by _build/pages.mjs from /index.html and /lang. Change those instead. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyqleLabs: software para agentes de IA, y juegos</title>
+<meta name="description" content="CyqleLabs crea Cyqle, un escritorio en la nube para agentes de IA; Factor, un agente de IA que atiende el teléfono; y juegos para Android.">
+<meta name="theme-color" content="#cfe8fb">
+<link rel="canonical" href="https://labs.cyqle.in/es/">
+<link rel="alternate" hreflang="en" href="https://labs.cyqle.in/">
+<link rel="alternate" hreflang="es" href="https://labs.cyqle.in/es/">
+<link rel="alternate" hreflang="pt" href="https://labs.cyqle.in/pt/">
+<link rel="alternate" hreflang="fr" href="https://labs.cyqle.in/fr/">
+<link rel="alternate" hreflang="de" href="https://labs.cyqle.in/de/">
+<link rel="alternate" hreflang="it" href="https://labs.cyqle.in/it/">
+<link rel="alternate" hreflang="id" href="https://labs.cyqle.in/id/">
+<link rel="alternate" hreflang="x-default" href="https://labs.cyqle.in/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="CyqleLabs">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CyqleLabs: software para agentes de IA, y juegos">
+<meta property="og:description" content="De día, una fábrica de software. De noche, un laboratorio de juegos.">
+<meta property="og:url" content="https://labs.cyqle.in/es/">
+<meta property="og:image" content="https://labs.cyqle.in/assets/welcome/share-ring-es.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abierto de día y de noche. Un robot se apoya en un enorme anillo amarillo en una pradera soleada, y dentro del anillo es de noche en un pueblo portuario iluminado por faroles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cyqlelabs">
+<meta name="twitter:image:alt" content="Abierto de día y de noche. Un robot se apoya en un enorme anillo amarillo en una pradera soleada, y dentro del anillo es de noche en un pueblo portuario iluminado por faroles.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://labs.cyqle.in/#org",
+   "name": "CyqleLabs",
+   "url": "https://labs.cyqle.in/",
+   "logo": "https://labs.cyqle.in/assets/icon-512.png",
+   "description": "CyqleLabs crea Cyqle, un escritorio en la nube para agentes de IA; Factor, un agente de IA que atiende el teléfono; y juegos para Android.",
+   "sameAs": [
+    "https://github.com/cyqlelabs",
+    "https://x.com/cyqlelabs",
+    "https://www.linkedin.com/company/cyqlelabs",
+    "https://www.instagram.com/cyqlelabs"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "name": "CyqleLabs",
+   "url": "https://labs.cyqle.in/",
+   "publisher": {
+    "@id": "https://labs.cyqle.in/#org"
+   }
+  }
+ ]
+}
+</script>
+
+<script>
+// The page opens in full daylight, and the night turns in once the script runs.
+if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('opening');
+setTimeout(() => document.documentElement.classList.remove('opening'), 3000);
+</script>
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/londrina-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/welcome/factory.webp" as="image" media="(min-width: 481px)" fetchpriority="high">
+<link rel="preload" href="/assets/welcome/factory-s.webp" as="image" media="(max-width: 480px)" fetchpriority="high">
+<link rel="preload" href="/assets/lantern/world.webp" as="image" media="(min-width: 481px)" fetchpriority="low">
+<link rel="preload" href="/assets/lantern/world-s.webp" as="image" media="(max-width: 480px)" fetchpriority="low">
+<link rel="stylesheet" href="/home.css?v=4">
+<link rel="stylesheet" href="/welcome.css?v=4">
+<link rel="prefetch" href="/es/games/">
+<script type="module" src="/js/welcome.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#software">Ir al software</a>
+
+<header class="bar">
+  <a class="mark" href="/es/" aria-label="CyqleLabs, inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20.5" cy="11.5" r="3" fill="currentColor"/></svg>
+    CyqleLabs
+  </a>
+  <nav aria-label="Principal">
+    <a href="#software">Software</a>
+    <a href="/es/games/">Laboratorio de juegos</a>
+    <a class="solid" href="#contact">Hablemos</a>
+  </nav>
+  <div class="tools">
+    <button type="button" class="tongue" popovertarget="tongues"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM1.8 10h16.4M10 1.5c-5 5-5 12 0 17M10 1.5c5 5 5 12 0 17"/></svg><span>Idioma:</span> <b>Español</b></button>
+    <ul id="tongues" popover>
+      <li><a href="/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/es/" hreflang="es" lang="es" aria-current="true">Español</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+      <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+      <li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="wheel" id="wheel" aria-labelledby="who">
+  <h1 class="unseen" id="who">CyqleLabs crea software y juegos</h1>
+  <div class="half day" data-side="day">
+    <div class="scene"></div>
+    <div class="say">
+      <h2>De día,<br>una fábrica de software.</h2>
+      <p>Cyqle da a cada agente de IA su propio escritorio en la nube. Factor es un agente que atiende el teléfono.</p>
+      <a class="btn" href="#software" data-turn="day">Ver el software</a>
+    </div>
+  </div>
+  <div class="half night" data-side="night">
+    <div class="scene"></div>
+    <div class="say">
+      <h2>De noche,<br>un laboratorio de juegos.</h2>
+      <p>Dos librojuegos de detectives y un shooter arcade de neón, hechos para Android.</p>
+      <a class="btn" href="/es/games/" data-turn="night">Entrar al laboratorio</a>
+    </div>
+  </div>
+  <div class="dial" aria-hidden="true">
+    <i class="seam"></i>
+    <svg viewBox="-100 -100 200 200">
+      <circle r="98" class="well"/>
+      <circle r="80" class="ring"/>
+      <g class="knob"><circle cy="-36" r="19"/><path d="M-28-44-37-36-28-28M28-44 37-36 28-28"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="made" id="software" aria-labelledby="software-title">
+  <h2 id="software-title">Lo que sale de la fábrica</h2>
+
+  <article class="product cyqle" aria-labelledby="cyqle-title">
+    <div class="cloud" data-step="0">
+      <img src="/assets/welcome/cloud.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+      <div class="monitor" aria-hidden="true">
+        <p class="portal">Portal del proveedor</p>
+        <p class="code"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>6</i></p>
+        <p class="file">orders.csv</p>
+        <p class="pointer"><svg viewBox="0 0 20 24"><path d="M2 1.5v18l5-4.6 3.3 7.4 3.4-1.5-3.2-7.2 6.8-.5z"/></svg><b data-who="agent">Agente</b><b data-who="you">Tú</b></p>
+      </div>
+    </div>
+    <div class="about">
+      <h3 id="cyqle-title">Cyqle</h3>
+      <p class="lead">Un escritorio en la nube para tu agente de IA</p>
+      <p>Claude Code, Codex o cualquier otro agente recibe su propio escritorio Linux, lejos de tu laptop. Lo ves trabajar en vivo e intervienes cuando se traba en un inicio de sesión.</p>
+      <div class="try" id="takeover">
+        <p role="status">El agente está trabado. El portal del proveedor pide un código.</p>
+        <button type="button" class="btn ghost">Tomar el control</button>
+      </div>
+      <p class="actions"><a class="btn" href="https://cyqle.in">Ir a cyqle.in</a> <span class="note">Empieza gratis, sin tarjeta</span></p>
+    </div>
+  </article>
+
+  <article class="product factor" aria-labelledby="factor-title">
+    <img class="robot" src="/assets/welcome/robot.webp" width="1664" height="928" alt="" loading="lazy" decoding="async">
+    <div class="about">
+      <h3 id="factor-title">Factor</h3>
+      <p class="lead">Un agente de IA que vive en tu máquina</p>
+      <p>Un solo archivo de menos de 20 MB. Háblale en la terminal, por Telegram, en voz alta o por teléfono. Maneja tu navegador y tu escritorio, y recuerda lo que importa.</p>
+      <div class="try" id="call">
+        <p>Factor está al teléfono. Pregúntale algo.</p>
+        <div class="asks">
+          <button type="button" data-says="41 GB de grabaciones de pantalla viejas. ¿Las muevo al NAS?">¿Qué me llena el disco?</button>
+          <button type="button" data-says="Sí. Cambiaron dos archivos.">¿Terminó el respaldo?</button>
+          <button type="button" data-says="Tres, todos por menos de 400 dólares. Están en tus notas.">¿Encontraste un vuelo barato?</button>
+        </div>
+      </div>
+      <p class="actions"><a class="btn" href="https://fctr.app">Ir a fctr.app</a> <span class="note">Código abierto, licencia MIT</span></p>
+    </div>
+    <p class="bubble" role="status"></p>
+  </article>
+</section>
+
+<section class="lab" id="lab" aria-labelledby="lab-title">
+  <div class="lab-copy">
+    <h2 id="lab-title">El laboratorio de juegos</h2>
+    <p>Atrapa a un falsificador, persigue a un ladrón de llamas o vuela hacia el enjambre. Los tres juegos están en prueba cerrada, y puedes sumarte.</p>
+    <a class="btn" href="/es/games/">Entrar al laboratorio</a>
+  </div>
+  <ul class="ports">
+    <li><a href="/es/games/#veritas"><span class="port"><video data-src="/assets/clips/venice.mp4" data-poster="/assets/clips/venice.webp" width="854" height="480" muted loop playsinline aria-hidden="true"></video></span>Veritas Dispatch</a></li>
+    <li><a href="/es/games/#lantern"><span class="port"><video data-src="/assets/clips/lighthouse-night.mp4" data-poster="/assets/clips/lighthouse-night.webp" width="854" height="480" muted loop playsinline aria-hidden="true"></video></span>Las Islas de los Faroles</a></li>
+    <li><a href="/es/games/#prismfall"><span class="port"><canvas id="arcade" width="480" height="480" aria-hidden="true"></canvas></span>Prismfall</a></li>
+  </ul>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-copy">
+    <h2 id="contact-title">Hablemos</h2>
+    <p>¿Tienes un proyecto en mente o algo que decir sobre los nuestros? Escríbenos aquí.</p>
+    <svg class="orbit" viewBox="-100 -100 200 200" aria-hidden="true">
+      <circle r="78" class="ring"/>
+      <circle r="78" class="done" pathLength="100"/>
+      <path class="tick" d="M-30 2-8 24 34-22"/>
+      <g class="knob"><circle cy="-36" r="19"/></g>
+    </svg>
+  </div>
+  <form id="write">
+    <div class="ask">
+      <fieldset class="topics">
+        <legend>¿De qué se trata?</legend>
+        <label><input type="radio" name="topic" value="project" required>Un proyecto</label>
+        <label><input type="radio" name="topic" value="feedback">Comentarios</label>
+      </fieldset>
+      <label class="field" for="text">Tu mensaje</label>
+      <textarea id="text" name="text" rows="6" maxlength="4000" required aria-describedby="text-note"></textarea>
+      <p id="text-note" class="note" data-project="¿Qué quieres construir y para cuándo lo necesitas?" data-feedback="¿Qué producto o juego es, y qué pasó?">Elige un tema arriba y escribe todo lo que quieras.</p>
+      <div class="pair">
+        <p><label class="field" for="name">Tu nombre</label><input id="name" name="name" autocomplete="name" maxlength="80" required></p>
+        <p><label class="field" for="email">Tu email</label><input id="email" name="email" type="email" autocomplete="email" required pattern="[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" maxlength="120" aria-describedby="email-note"></p>
+      </div>
+      <p class="trap" aria-hidden="true"><label>Sitio web <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <p id="email-note" class="note">Usamos tu dirección solo para responderte. Si quieres que la borremos, escribe a cyqlelabs@gmail.com.</p>
+      <button class="btn" type="submit" disabled>Enviar mensaje</button>
+      <noscript><p>Este formulario necesita JavaScript. Sin él, escribe a cyqlelabs@gmail.com.</p></noscript>
+      <p id="write-status" role="status"></p>
+    </div>
+    <div class="sent" hidden>
+      <h3 tabindex="-1">Mensaje recibido</h3>
+      <p class="told"></p>
+      <button type="button" class="btn ghost again">Escribir otro mensaje</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p class="ways"><a href="https://cyqle.in">Cyqle</a> <a href="https://fctr.app">Factor</a> <a href="/es/games/">Laboratorio de juegos</a> <a href="https://github.com/cyqlelabs">GitHub</a></p>
+  <p>Google Play es una marca de Google LLC.</p>
+</footer>
+<script type="application/json" id="words">{"The Lantern Isles":"Las Islas de los Faroles","Sending…":"Enviando…","You":"Tú","The agent is stuck. The supplier portal wants a code.":"El agente está trabado. El portal del proveedor pide un código.","Take over":"Tomar el control","Your message":"Tu mensaje","Thank you, {name}. We will write to {email}.":"Gracias, {name}. Te escribiremos a {email}.","Your message was not sent. Check your connection and try again, or write to {mail}.":"Tu mensaje no se envió. Revisa tu conexión e inténtalo de nuevo, o escribe a {mail}.","You have the mouse, and the code is in.":"Tienes el mouse, y el código ya está puesto.","Hand it back":"Devolver el control","The agent signed in and exported the orders.":"El agente inició sesión y exportó los pedidos.","Start again":"Empezar de nuevo"}</script>
+</body>
+</html>

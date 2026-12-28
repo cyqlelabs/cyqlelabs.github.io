@@ -80,7 +80,6 @@ section[id], article[id], .series { scroll-margin-top: 0; }
 #tongues [aria-current] { background: var(--petrol); color: #fff6e0; }
 #tongues :focus-visible { outline-color: var(--petrol); }
 @media (hover: hover) { #tongues a:not([aria-current]):hover { background: #e2cd9d; } }
-html:not(.js) .tools { display: none; }
 @supports not selector(:popover-open) { .tools { display: none; } }
 
 /* ---- The gamebook series ---- */

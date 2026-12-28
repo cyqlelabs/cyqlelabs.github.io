@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- Written by _build/pages.mjs from /games/index.html and /lang. Change those instead. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyqleLabs : livres-jeux policiers et jeux d’arcade pour Android</title>
+<meta name="description" content="CyqleLabs crée les livres-jeux policiers Veritas Dispatch et Les Îles aux Lanternes, et le shooter néon Prismfall. Les trois sont en test fermé sur Google Play.">
+<meta name="theme-color" content="#0d3038">
+<link rel="canonical" href="https://labs.cyqle.in/fr/games/">
+<link rel="alternate" hreflang="en" href="https://labs.cyqle.in/games/">
+<link rel="alternate" hreflang="es" href="https://labs.cyqle.in/es/games/">
+<link rel="alternate" hreflang="pt" href="https://labs.cyqle.in/pt/games/">
+<link rel="alternate" hreflang="fr" href="https://labs.cyqle.in/fr/games/">
+<link rel="alternate" hreflang="de" href="https://labs.cyqle.in/de/games/">
+<link rel="alternate" hreflang="it" href="https://labs.cyqle.in/it/games/">
+<link rel="alternate" hreflang="id" href="https://labs.cyqle.in/id/games/">
+<link rel="alternate" hreflang="x-default" href="https://labs.cyqle.in/games/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="CyqleLabs">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CyqleLabs : livres-jeux policiers et jeux d’arcade pour Android">
+<meta property="og:description" content="Résolvez une affaire dans Veritas Dispatch ou Les Îles aux Lanternes, ou foncez dans l’essaim de Prismfall.">
+<meta property="og:url" content="https://labs.cyqle.in/fr/games/">
+<meta property="og:image" content="https://labs.cyqle.in/assets/share-fr.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regardez de près. Une loupe posée sur un village portuaire éclairé par des lanternes montre les rues d’une vieille carte.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cyqlelabs">
+<meta name="twitter:image:alt" content="Regardez de près. Une loupe posée sur un village portuaire éclairé par des lanternes montre les rues d’une vieille carte.">
+
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/londrina-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/lantern/world.webp" as="image" media="(min-width: 481px)">
+<link rel="preload" href="/assets/lantern/world-s.webp" as="image" media="(max-width: 480px)">
+<link rel="stylesheet" href="/home.css?v=4">
+<script type="module" src="/js/main.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#games">Aller aux jeux</a>
+
+<header class="bar">
+  <a class="mark" href="/fr/" aria-label="CyqleLabs, accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20.5" cy="11.5" r="3" fill="currentColor"/></svg>
+    CyqleLabs
+  </a>
+  <nav aria-label="Principal">
+    <a href="#games">Livres-jeux policiers</a>
+    <a href="#prismfall">Prismfall</a>
+    <a class="solid" href="#testers">Devenir testeur</a>
+  </nav>
+  <div class="tools">
+    <button type="button" class="tongue" popovertarget="tongues"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM1.8 10h16.4M10 1.5c-5 5-5 12 0 17M10 1.5c5 5 5 12 0 17"/></svg><span>Langue :</span> <b>Français</b></button>
+    <ul id="tongues" popover>
+      <li><a href="/games/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/es/games/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="/pt/games/" hreflang="pt" lang="pt">Português</a></li>
+      <li><a href="/fr/games/" hreflang="fr" lang="fr" aria-current="true">Français</a></li>
+      <li><a href="/de/games/" hreflang="de" lang="de">Deutsch</a></li>
+      <li><a href="/it/games/" hreflang="it" lang="it">Italiano</a></li>
+      <li><a href="/id/games/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <canvas id="lens" aria-hidden="true"></canvas>
+  <h1>Regardez de près</h1>
+  <div class="hero-foot">
+    <div class="hero-copy">
+      <p>CyqleLabs crée des livres-jeux policiers et des jeux d’arcade pour Android. Trois sont en test fermé, et vous pouvez y participer.</p>
+      <p class="actions">
+        <a class="btn" href="#testers">Devenir testeur</a>
+        <a class="btn ghost" href="#games">Voir les jeux</a>
+      </p>
+    </div>
+    <div class="worlds" role="group" aria-label="Entrer dans le monde d’un jeu">
+      <p id="lens-hint">Déplacez la loupe. Touchez-la pour entrer.</p>
+      <button type="button" data-world="0" aria-pressed="true"><img src="/assets/lantern/icon.webp" width="64" height="64" alt=""><span>Les Îles aux Lanternes</span></button>
+      <button type="button" data-world="1" aria-pressed="false"><img src="/assets/veritas/icon.webp" width="64" height="64" alt=""><span>Veritas Dispatch</span></button>
+      <button type="button" data-world="2" aria-pressed="false"><img src="/assets/prismfall/icon.webp" width="64" height="64" alt=""><span>Prismfall</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="series" id="games">
+  <svg class="thread" aria-hidden="true"><path/></svg>
+
+  <section class="intro" aria-labelledby="series-title">
+    <div class="intro-copy">
+      <i class="pin" aria-hidden="true"></i>
+      <h2 id="series-title">Livres-jeux policiers</h2>
+      <p>Lisez les preuves. Nommez le lieu et l’heure. Démasquez le témoin qui ment, puis choisissez comment suivre la piste.</p>
+      <p>Veritas Dispatch et Les Îles aux Lanternes font partie de la même série et se jouent ainsi. Chacun a son monde, son histoire et son style.</p>
+    </div>
+
+    <div class="stop" id="stop">
+      <div class="stop-head">
+        <h3>Résolvez une étape</h3>
+        <div class="tabs" role="tablist" aria-label="Choisir un jeu">
+          <button type="button" role="tab" id="tab-veritas" aria-controls="case-veritas" aria-selected="true">Veritas Dispatch</button>
+          <button type="button" role="tab" id="tab-lantern" aria-controls="case-lantern" aria-selected="false" tabindex="-1">Les Îles aux Lanternes</button>
+        </div>
+      </div>
+
+      <div class="case veritas-type" id="case-veritas" role="tabpanel" aria-labelledby="tab-veritas" data-answer="brazil-1940">
+        <ul class="evidence">
+          <li><img src="/assets/veritas/coin.webp" width="72" height="72" alt="">Cruzeiro, monnaie légale 1942–1967</li>
+          <li><img src="/assets/veritas/masthead.webp" width="72" height="60" alt="">Al-Arza, fondé en 1926</li>
+          <li><img src="/assets/veritas/travel_pass.webp" width="60" height="72" alt="">Langue officielle : portugais</li>
+        </ul>
+        <fieldset>
+          <legend>Où êtes-vous, et quand ?</legend>
+          <button type="button" data-pick="caribbean-1940" data-why="Relisez le titre de voyage. Dans lequel de ces lieux parle-t-on portugais ?">Caraïbes, années 1940</button>
+          <button type="button" data-pick="brazil-1920" data-why="Bon pays, mauvaise décennie. Le Brésil n’avait pas de cruzeiros avant 1942.">Brésil, années 1920</button>
+          <button type="button" data-pick="brazil-1940">Brésil, années 1940</button>
+          <button type="button" data-pick="andes-1930" data-why="Ni l’un ni l’autre. Lisez la langue du titre de voyage et les dates de la pièce.">Andes, années 1930</button>
+        </fieldset>
+        <div class="reveal" hidden>
+          <video data-src="/assets/clips/rio.mp4" poster="/assets/clips/rio.webp" width="854" height="480" muted loop playsinline aria-label="Des tramways et des voitures au pied du Pain de Sucre, dessinés comme une gravure ancienne"></video>
+          <p class="stamp"><b>Rio de Janeiro</b> 1946</p>
+        </div>
+        <p class="verdict" role="status">Une seule réponse convient aux trois.</p>
+      </div>
+
+      <div class="case lantern-type" id="case-lantern" role="tabpanel" aria-labelledby="tab-lantern" data-answer="glass-6" hidden>
+        <ul class="evidence">
+          <li><img src="/assets/lantern/evidence-ferry.webp" width="72" height="72" alt="">L’Alcyon fait escale à l’Île de Verre et à l’Île de Cendre, de la Sixième à la Septième Cloche</li>
+          <li><img src="/assets/lantern/evidence-warden.webp" width="72" height="72" alt="">Anselm Rook, gardien de l’Île des Roseaux et de l’Île de Verre, de la Troisième à la Sixième Cloche</li>
+          <li><img src="/assets/lantern/evidence-dish.webp" width="72" height="72" alt="">Boulettes au gingembre : vendues chaudes sur l’Île de Mousse, l’Île des Roseaux et l’Île de Verre, de la Sixième à la Huitième Cloche</li>
+        </ul>
+        <fieldset>
+          <legend>Quelle île, et quelle cloche ?</legend>
+          <button type="button" data-pick="cinder-7" data-why="L’Alcyon convient, mais Anselm Rook n’est jamais gardien sur l’Île de Cendre.">Île de Cendre, Septième Cloche</button>
+          <button type="button" data-pick="glass-6">Île de Verre, Sixième Cloche</button>
+          <button type="button" data-pick="reed-4" data-why="L’Alcyon ne fait pas escale à l’Île des Roseaux, et personne ne vend de boulettes à la Quatrième Cloche.">Île des Roseaux, Quatrième Cloche</button>
+          <button type="button" data-pick="glass-8" data-why="Bonne île, mauvaise cloche. Anselm Rook finit son service après la Sixième.">Île de Verre, Huitième Cloche</button>
+        </fieldset>
+        <div class="reveal" hidden>
+          <video data-src="/assets/clips/furnace.mp4" poster="/assets/clips/furnace.webp" width="854" height="480" muted loop playsinline aria-label="Des marionnettes travaillent la nuit, au bord de la mer, devant un four en briques rougeoyant"></video>
+          <p class="stamp"><b>La Grande Fournaise</b> Sixième Cloche</p>
+        </div>
+        <p class="verdict" role="status">Une seule réponse convient aux trois.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="game veritas" id="veritas" aria-labelledby="veritas-title">
+    <div class="game-top">
+      <div class="game-copy">
+        <i class="pin" aria-hidden="true"></i>
+        <h3 id="veritas-title">Veritas Dispatch</h3>
+        <p>Un faussaire est en fuite dans le passé, et le télégramme posé sur votre bureau vous charge de l’attraper. Les preuves sont tirées de l’histoire réelle, de 1770 à 1969.</p>
+        <ul class="facts">
+          <li>101 affaires sur deux siècles</li>
+          <li>Des faits tirés de Wikipédia et de Wikidata</li>
+          <li>Une affaire du jour gratuite, la même pour tous</li>
+          <li>En anglais et en espagnol</li>
+        </ul>
+        <p class="actions">
+          <a class="btn" href="#testers" data-join="veritas">Devenir testeur</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.cyqlelabs.veritasdispatch">Télécharger sur Google Play</a>
+          <a class="plain" href="/veritas-dispatch/privacy/">Politique de confidentialité</a>
+        </p>
+        <p class="note">En test fermé : Google Play réserve le téléchargement aux testeurs. Gratuit, avec publicités et achats facultatifs.</p>
+      </div>
+      <div class="prints" data-prints>
+        <figure><video data-src="/assets/clips/venice.mp4" poster="/assets/clips/venice.webp" width="854" height="480" muted loop playsinline aria-label="Des bateaux sur la lagune devant Venise, dessinés comme une gravure ancienne"></video><figcaption>Venise, 1859</figcaption></figure>
+        <figure><video data-src="/assets/clips/paris.mp4" poster="/assets/clips/paris.webp" width="854" height="480" muted loop playsinline aria-label="La Seine et la tour Eiffel, dessinées comme une gravure ancienne"></video><figcaption>Paris, 1901</figcaption></figure>
+        <figure><video data-src="/assets/clips/cairo.mp4" poster="/assets/clips/cairo.webp" width="854" height="480" muted loop playsinline aria-label="Des tramways et des minarets au Caire, dessinés comme une gravure ancienne"></video><figcaption>Le Caire, 1914</figcaption></figure>
+        <button type="button" class="next-print">Autre ville</button>
+      </div>
+    </div>
+    <div class="shots" data-langs="es" role="region" aria-label="Captures d’écran de Veritas Dispatch">
+    <ul tabindex="0" aria-label="Captures d’écran, à faire défiler de côté">
+      <li><a href="/assets/veritas/1-havana.webp"><img src="/assets/veritas/1-havana-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="La carte postale de La Havane, tamponnée La Havane 1965, avec les deux réponses justes"></a></li>
+      <li><a href="/assets/veritas/2-desk.webp"><img src="/assets/veritas/2-desk-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Le bureau avec trois documents : un chef d’État et deux journaux de Washington"></a></li>
+      <li><a href="/assets/veritas/3-where-when.webp"><img src="/assets/veritas/3-where-when-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Les questions Où ? et Quand ?, avec des régions sur des étiquettes et des décennies sur des timbres"></a></li>
+      <li><a href="/assets/veritas/4-witness.webp"><img src="/assets/veritas/4-witness-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Un témoin, un concierge, affirme sur James Joyce une chose que les preuves peuvent démentir"></a></li>
+      <li><a href="/assets/veritas/5-routes.webp"><img src="/assets/veritas/5-routes-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Trois routes vers l’étape suivante, chacune avec son prix ou son risque"></a></li>
+      <li><a href="/assets/veritas/6-caught.webp"><img src="/assets/veritas/6-caught-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Un article de journal annonce l’arrestation du faussaire, avec un tampon qui dit Attrapé"></a></li>
+      <li><a href="/assets/veritas/7-telegram.webp"><img src="/assets/veritas/7-telegram-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Le télégramme qui ouvre une affaire, au-dessus d’une carte tendue de fil rouge"></a></li>
+      <li><a href="/assets/veritas/8-panama.webp"><img src="/assets/veritas/8-panama-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="La carte postale de Panama, tamponnée 1932"></a></li>
+    </ul>
+    <button type="button" class="prev" aria-label="Défiler en arrière">‹</button>
+    <button type="button" class="next" aria-label="Défiler en avant">›</button>
+  </div>
+  </article>
+
+  <article class="game lantern" id="lantern" aria-labelledby="lantern-title" data-band="night">
+    <div class="game-top">
+      <div class="game-copy">
+        <i class="pin" aria-hidden="true"></i>
+        <h3 id="lantern-title">Les Îles aux Lanternes</h3>
+        <p>Quelqu’un vole les vieilles flammes qui tiennent ensemble les Îles aux Lanternes. Vous êtes le lampiste envoyé à ses trousses, dans un monde qui ressemble à un film de marionnettes fait à la main.</p>
+        <ul class="facts">
+          <li>80 affaires sur 6 îles, de jour et de nuit</li>
+          <li>Une affaire du jour gratuite, la même pour tous</li>
+          <li>De grands caractères et une aide sur chaque écran</li>
+          <li>En français, anglais, espagnol, portugais, allemand et italien</li>
+        </ul>
+        <p class="actions">
+          <a class="btn" href="#testers" data-join="lantern">Devenir testeur</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.cyqlelabs.lanternisles">Télécharger sur Google Play</a>
+          <a class="plain" href="/lantern-isles/privacy/">Politique de confidentialité</a>
+        </p>
+        <p class="note">En test fermé : Google Play réserve le téléchargement aux testeurs. Gratuit, avec publicités et achats facultatifs.</p>
+      </div>
+      <div class="stage">
+        <div class="screen">
+          <video class="day" poster="/assets/clips/lighthouse-day.webp" width="854" height="480" muted loop playsinline aria-label="La même île de jour"></video>
+          <video class="night" poster="/assets/clips/lighthouse-night.webp" width="854" height="480" muted loop playsinline aria-label="La même île de nuit"></video>
+        </div>
+        <img class="puppet fiddler" src="/assets/lantern/musician.webp" width="640" height="800" alt="" loading="lazy">
+        <img class="puppet postman" src="/assets/lantern/letter_carrier.webp" width="640" height="800" alt="" loading="lazy">
+        <div class="stage-tools">
+          <button type="button" class="lamp" aria-pressed="true"><i aria-hidden="true"></i><span>Éteindre les lanternes</span></button>
+          <div class="places" role="group" aria-label="Choisir un lieu">
+            <button type="button" data-place="lighthouse" aria-pressed="true">Vieux Phare</button>
+            <button type="button" data-place="bottles" aria-pressed="false">Cour aux Bouteilles</button>
+            <button type="button" data-place="weathervanes" aria-pressed="false">Maison aux Girouettes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shots wide" data-langs="es pt fr de it" role="region" aria-label="Captures d’écran des Îles aux Lanternes">
+    <ul tabindex="0" aria-label="Captures d’écran, à faire défiler de côté">
+      <li><a href="/assets/lantern/fr/1-board.webp"><img src="/assets/lantern/fr/1-board-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Le village du port au crépuscule, avec l’affaire du jour et la prochaine affaire à jouer"></a></li>
+      <li><a href="/assets/lantern/fr/2-arrive.webp"><img src="/assets/lantern/fr/2-arrive-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Quatre preuves pendues à une corde, au-dessus des questions Quelle île ? et Quelle cloche ?"></a></li>
+      <li><a href="/assets/lantern/fr/3-reveal.webp"><img src="/assets/lantern/fr/3-reveal-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Le Hangar à Bateaux de l’Île des Roseaux s’ouvre, avec les réponses corrigées"></a></li>
+      <li><a href="/assets/lantern/fr/4-question.webp"><img src="/assets/lantern/fr/4-question-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Deux marionnettes témoins, un préposé aux bains et une musicienne, font leur déclaration"></a></li>
+      <li><a href="/assets/lantern/fr/5-false.webp"><img src="/assets/lantern/fr/5-false-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Une déclaration sur un ferry, démentie et marquée fausse"></a></li>
+      <li><a href="/assets/lantern/fr/6-routes.webp"><img src="/assets/lantern/fr/6-routes-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Trois sorties : un chariot de linge, une litière couverte et un tunnel de trop-plein"></a></li>
+      <li><a href="/assets/lantern/fr/7-caught.webp"><img src="/assets/lantern/fr/7-caught-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Le voleur, l’Éteignoir, s’échappe et laisse un mot moqueur"></a></li>
+      <li><a href="/assets/lantern/fr/8-collection.webp"><img src="/assets/lantern/fr/8-collection-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="La collection, qui compte les îles atteintes de jour et de nuit"></a></li>
+    </ul>
+    <button type="button" class="prev" aria-label="Défiler en arrière">‹</button>
+    <button type="button" class="next" aria-label="Défiler en avant">›</button>
+  </div>
+  </article>
+</div>
+
+<article class="game prismfall" id="prismfall" aria-labelledby="prismfall-title">
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <div class="game-top">
+    <div class="game-copy">
+      <h2 id="prismfall-title">Prismfall</h2>
+      <p>Glissez n’importe où pour voler. Votre vaisseau tire tout seul. Restez en vie cinq minutes pendant que l’essaim se referme sur vous, puis battez le boss.</p>
+      <ul class="facts">
+        <li>5 armes et 6 passifs, un nouveau mélange à chaque partie</li>
+        <li>10 secteurs, chacun plus dur que le précédent</li>
+        <li>Se joue hors ligne et sans compte</li>
+        <li>En français et six autres langues</li>
+      </ul>
+      <p class="actions">
+        <a class="btn" href="#testers" data-join="prismfall">Devenir testeur</a>
+        <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.cyqlelabs.prismfall">Télécharger sur Google Play</a>
+        <a class="plain" href="/prismfall/privacy/">Politique de confidentialité</a>
+      </p>
+      <p class="note">En test fermé : Google Play réserve le téléchargement aux testeurs. Gratuit, avec publicités et achats facultatifs.</p>
+    </div>
+    <p class="score" aria-hidden="true"><b>0</b>Déplacez le doigt ou la souris pour diriger le vaisseau</p>
+  </div>
+  <div class="shots" role="region" aria-label="Captures d’écran de Prismfall">
+    <ul tabindex="0" aria-label="Captures d’écran, à faire défiler de côté">
+      <li><a href="/assets/prismfall/1-swarm.webp"><img src="/assets/prismfall/1-swarm-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Le vaisseau tire dans un essaim dense de formes néon, avec un combo de 26"></a></li>
+      <li><a href="/assets/prismfall/2-home.webp"><img src="/assets/prismfall/2-home-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="L’écran d’accueil, avec le secteur 2, Violet Reach, prêt à jouer"></a></li>
+      <li><a href="/assets/prismfall/3-levelup.webp"><img src="/assets/prismfall/3-levelup-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Niveau supérieur : un choix entre Power Core, Hull Plating et Arc Chain"></a></li>
+      <li><a href="/assets/prismfall/4-boss.webp"><img src="/assets/prismfall/4-boss-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Le boss Hexcore attaque au niveau 30"></a></li>
+      <li><a href="/assets/prismfall/5-hangar.webp"><img src="/assets/prismfall/5-hangar-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Le hangar et ses quatre vaisseaux : Shard, Halo, Viper et Aurora"></a></li>
+      <li><a href="/assets/prismfall/6-pass.webp"><img src="/assets/prismfall/6-pass-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Le Prism Pass et ses paliers de récompenses"></a></li>
+      <li><a href="/assets/prismfall/7-results.webp"><img src="/assets/prismfall/7-results-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Secteur terminé, avec le temps, les éliminations, le niveau et le meilleur combo"></a></li>
+    </ul>
+    <button type="button" class="prev" aria-label="Défiler en arrière">‹</button>
+    <button type="button" class="next" aria-label="Défiler en avant">›</button>
+  </div>
+</article>
+
+<section class="testers" id="testers" aria-labelledby="testers-title">
+  <div class="testers-copy">
+    <h2 id="testers-title">Devenir testeur</h2>
+    <p>Google ne nous laisse ouvrir un nouveau jeu à tous qu’après 14 jours de test par 12 personnes. Inscrivez-vous, jouez et dites-nous ce qui n’a pas marché.</p>
+    <ol>
+      <li>Indiquez-nous le compte Google que vous utilisez sur Google Play.</li>
+      <li>Nous l’ajoutons à la liste des testeurs et nous vous répondons.</li>
+      <li>Ouvrez le lien de votre jeu, acceptez, puis installez-le depuis Google Play.</li>
+    </ol>
+    <p>Merci de rester dans le test au moins deux semaines.</p>
+  </div>
+  <form id="join">
+    <img class="puppet lamplighter" src="/assets/lantern/lamplighter.webp" width="300" height="292" alt="" loading="lazy">
+    <div class="card">
+      <svg class="run" aria-hidden="true"><rect pathLength="100"/></svg>
+      <div class="ask">
+        <fieldset class="picks">
+          <legend>Quels jeux ?</legend>
+          <label><input type="checkbox" name="game" value="Veritas Dispatch" data-game="veritas"><img src="/assets/veritas/icon.webp" width="64" height="64" alt="">Veritas Dispatch</label>
+          <label><input type="checkbox" name="game" value="The Lantern Isles" data-game="lantern"><img src="/assets/lantern/icon.webp" width="64" height="64" alt="">Les Îles aux Lanternes</label>
+          <label><input type="checkbox" name="game" value="Prismfall" data-game="prismfall"><img src="/assets/prismfall/icon.webp" width="64" height="64" alt="">Prismfall</label>
+        </fieldset>
+        <label class="field" for="account">Votre compte Google Play</label>
+        <input id="account" name="account" type="email" autocomplete="email" required pattern="[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" maxlength="120" placeholder="name@gmail.com" aria-describedby="account-note join-status">
+        <p id="account-note" class="note">Nous utilisons votre adresse uniquement pour les tests. Pour la faire supprimer, écrivez à cyqlelabs@gmail.com.</p>
+        <p class="actions"><button class="btn" type="submit" disabled>Envoyer la demande</button></p>
+        <noscript><p>Ce formulaire a besoin de JavaScript. Sans lui, écrivez à cyqlelabs@gmail.com en indiquant les jeux de votre choix.</p></noscript>
+        <p id="join-status" role="status"></p>
+        <div class="listed">
+          <h3>Déjà sur la liste ?</h3>
+          <p>Ouvrez votre lien avec le même compte Google.</p>
+          <p>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.veritasdispatch">Rejoindre Veritas Dispatch</a>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.lanternisles">Rejoindre Les Îles aux Lanternes</a>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.prismfall">Rejoindre Prismfall</a>
+          </p>
+        </div>
+      </div>
+      <div class="pass" hidden>
+        <p class="games"><img data-pass="veritas" src="/assets/veritas/icon.webp" width="64" height="64" alt="Veritas Dispatch"><img data-pass="lantern" src="/assets/lantern/icon.webp" width="64" height="64" alt="Les Îles aux Lanternes"><img data-pass="prismfall" src="/assets/prismfall/icon.webp" width="64" height="64" alt="Prismfall"></p>
+        <h3 tabindex="-1">Demande reçue</h3>
+        <p class="told"></p>
+        <p class="postmark"><span>CyqleLabs</span><time></time></p>
+        <button type="button" class="btn ghost again">Envoyer une autre demande</button>
+      </div>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p><a href="/fr/#contact">Écrivez-nous</a></p>
+  <p>Politiques de confidentialité : <a href="/veritas-dispatch/privacy/">Veritas Dispatch</a>, <a href="/lantern-isles/privacy/">Les Îles aux Lanternes</a>, <a href="/prismfall/privacy/">Prismfall</a>.</p>
+  <p>Google Play est une marque de Google LLC.</p>
+</footer>
+
+<dialog id="viewer" aria-label="Capture d’écran">
+  <img alt="">
+  <p></p>
+  <button type="button" class="prev" aria-label="Capture précédente">‹</button>
+  <button type="button" class="next" aria-label="Capture suivante">›</button>
+  <button type="button" class="close" aria-label="Fermer">×</button>
+</dialog>
+<script type="application/json" id="words">{"The Lantern Isles":"Les Îles aux Lanternes","Solve a stop":"Résolvez une étape","Correct. A full case has three stops, and witnesses who lie.":"Exact. Une affaire complète compte trois étapes, et des témoins qui mentent.","See Veritas Dispatch":"Voir Veritas Dispatch","See The Lantern Isles":"Voir Les Îles aux Lanternes","Put out the lamps":"Éteindre les lanternes","Light the lamps":"Allumer les lanternes","Choose at least one game.":"Choisissez au moins un jeu.","Screenshot":"Capture d’écran","Sending…":"Envoi en cours…","We will write to {account} when you are on the list.":"Nous écrirons à {account} dès que vous serez sur la liste.","Your request was not sent. Check your connection and try again, or write to {mail}.":"Votre demande n’a pas été envoyée. Vérifiez votre connexion et réessayez, ou écrivez à {mail}."}</script>
+</body>
+</html>

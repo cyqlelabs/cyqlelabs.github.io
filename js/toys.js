@@ -1,5 +1,5 @@
 // The two products, small enough to try on the page.
-import { t } from './words.js?v=3';
+import { t } from './words.js?v=4';
 
 const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];
@@ -24,7 +24,7 @@ export function startCall(still) {
   const bubble = $('.bubble'), asks = $$('.asks button');
   asks.forEach(ask => ask.addEventListener('click', () => {
     asks.forEach(b => b.setAttribute('aria-pressed', String(b === ask)));
-    bubble.replaceChildren(...t(ask.dataset.says).split(' ').flatMap((word, i) => {
+    bubble.replaceChildren(...ask.dataset.says.split(' ').flatMap((word, i) => {
       const span = document.createElement('span');
       span.textContent = word;
       span.style.animationDelay = still() ? '0s' : `${0.25 + i * 0.07}s`;

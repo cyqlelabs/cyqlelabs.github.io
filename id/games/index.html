@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- Written by _build/pages.mjs from /games/index.html and /lang. Change those instead. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyqleLabs: gamebook detektif dan game arkade untuk Android</title>
+<meta name="description" content="CyqleLabs membuat gamebook detektif Veritas Dispatch dan The Lantern Isles, serta game tembak neon Prismfall. Ketiganya sedang dalam pengujian tertutup di Google Play.">
+<meta name="theme-color" content="#0d3038">
+<link rel="canonical" href="https://labs.cyqle.in/id/games/">
+<link rel="alternate" hreflang="en" href="https://labs.cyqle.in/games/">
+<link rel="alternate" hreflang="es" href="https://labs.cyqle.in/es/games/">
+<link rel="alternate" hreflang="pt" href="https://labs.cyqle.in/pt/games/">
+<link rel="alternate" hreflang="fr" href="https://labs.cyqle.in/fr/games/">
+<link rel="alternate" hreflang="de" href="https://labs.cyqle.in/de/games/">
+<link rel="alternate" hreflang="it" href="https://labs.cyqle.in/it/games/">
+<link rel="alternate" hreflang="id" href="https://labs.cyqle.in/id/games/">
+<link rel="alternate" hreflang="x-default" href="https://labs.cyqle.in/games/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="CyqleLabs">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CyqleLabs: gamebook detektif dan game arkade untuk Android">
+<meta property="og:description" content="Pecahkan kasus di Veritas Dispatch atau The Lantern Isles, atau terbang ke tengah kawanan di Prismfall.">
+<meta property="og:url" content="https://labs.cyqle.in/id/games/">
+<meta property="og:image" content="https://labs.cyqle.in/assets/share-id.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lihat lebih dekat. Kaca pembesar di atas desa pelabuhan yang diterangi lentera memperlihatkan jalan-jalan di peta tua.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cyqlelabs">
+<meta name="twitter:image:alt" content="Lihat lebih dekat. Kaca pembesar di atas desa pelabuhan yang diterangi lentera memperlihatkan jalan-jalan di peta tua.">
+
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/londrina-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/lantern/world.webp" as="image" media="(min-width: 481px)">
+<link rel="preload" href="/assets/lantern/world-s.webp" as="image" media="(max-width: 480px)">
+<link rel="stylesheet" href="/home.css?v=4">
+<script type="module" src="/js/main.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#games">Langsung ke game</a>
+
+<header class="bar">
+  <a class="mark" href="/id/" aria-label="CyqleLabs, beranda">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20.5" cy="11.5" r="3" fill="currentColor"/></svg>
+    CyqleLabs
+  </a>
+  <nav aria-label="Utama">
+    <a href="#games">Gamebook detektif</a>
+    <a href="#prismfall">Prismfall</a>
+    <a class="solid" href="#testers">Jadi penguji</a>
+  </nav>
+  <div class="tools">
+    <button type="button" class="tongue" popovertarget="tongues"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM1.8 10h16.4M10 1.5c-5 5-5 12 0 17M10 1.5c5 5 5 12 0 17"/></svg><span>Bahasa:</span> <b>Bahasa Indonesia</b></button>
+    <ul id="tongues" popover>
+      <li><a href="/games/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/es/games/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="/pt/games/" hreflang="pt" lang="pt">Português</a></li>
+      <li><a href="/fr/games/" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="/de/games/" hreflang="de" lang="de">Deutsch</a></li>
+      <li><a href="/it/games/" hreflang="it" lang="it">Italiano</a></li>
+      <li><a href="/id/games/" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <canvas id="lens" aria-hidden="true"></canvas>
+  <h1>Lihat lebih dekat</h1>
+  <div class="hero-foot">
+    <div class="hero-copy">
+      <p>CyqleLabs membuat gamebook detektif dan game arkade untuk Android. Tiga game sedang dalam pengujian tertutup, dan kamu bisa ikut.</p>
+      <p class="actions">
+        <a class="btn" href="#testers">Jadi penguji</a>
+        <a class="btn ghost" href="#games">Lihat game</a>
+      </p>
+    </div>
+    <div class="worlds" role="group" aria-label="Masuk ke dunia sebuah game">
+      <p id="lens-hint">Gerakkan lensanya. Ketuk untuk masuk.</p>
+      <button type="button" data-world="0" aria-pressed="true"><img src="/assets/lantern/icon.webp" width="64" height="64" alt=""><span>The Lantern Isles</span></button>
+      <button type="button" data-world="1" aria-pressed="false"><img src="/assets/veritas/icon.webp" width="64" height="64" alt=""><span>Veritas Dispatch</span></button>
+      <button type="button" data-world="2" aria-pressed="false"><img src="/assets/prismfall/icon.webp" width="64" height="64" alt=""><span>Prismfall</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="series" id="games">
+  <svg class="thread" aria-hidden="true"><path/></svg>
+
+  <section class="intro" aria-labelledby="series-title">
+    <div class="intro-copy">
+      <i class="pin" aria-hidden="true"></i>
+      <h2 id="series-title">Gamebook detektif</h2>
+      <p>Baca buktinya. Sebutkan tempat dan waktunya. Tangkap basah saksi yang berbohong, lalu pilih cara mengejar.</p>
+      <p>Veritas Dispatch dan The Lantern Isles berasal dari satu seri dan dimainkan seperti ini. Masing-masing punya dunia, cerita, dan gaya sendiri.</p>
+    </div>
+
+    <div class="stop" id="stop">
+      <div class="stop-head">
+        <h3>Pecahkan satu perhentian</h3>
+        <div class="tabs" role="tablist" aria-label="Pilih game">
+          <button type="button" role="tab" id="tab-veritas" aria-controls="case-veritas" aria-selected="true">Veritas Dispatch</button>
+          <button type="button" role="tab" id="tab-lantern" aria-controls="case-lantern" aria-selected="false" tabindex="-1">The Lantern Isles</button>
+        </div>
+      </div>
+
+      <div class="case veritas-type" id="case-veritas" role="tabpanel" aria-labelledby="tab-veritas" data-answer="brazil-1940">
+        <ul class="evidence">
+          <li><img src="/assets/veritas/coin.webp" width="72" height="72" alt="">Cruzeiro, alat pembayaran sah 1942–1967</li>
+          <li><img src="/assets/veritas/masthead.webp" width="72" height="60" alt="">Al-Arza, didirikan 1926</li>
+          <li><img src="/assets/veritas/travel_pass.webp" width="60" height="72" alt="">Bahasa resmi: Portugis</li>
+        </ul>
+        <fieldset>
+          <legend>Di mana kamu, dan kapan?</legend>
+          <button type="button" data-pick="caribbean-1940" data-why="Baca lagi paspornya. Di antara tempat-tempat ini, di mana orang berbahasa Portugis?">Karibia, 1940-an</button>
+          <button type="button" data-pick="brazil-1920" data-why="Negaranya benar, dekadenya salah. Brasil belum punya cruzeiro sebelum 1942.">Brasil, 1920-an</button>
+          <button type="button" data-pick="brazil-1940">Brasil, 1940-an</button>
+          <button type="button" data-pick="andes-1930" data-why="Keduanya tidak cocok. Baca bahasa di paspor dan tahun pada koin.">Andes, 1930-an</button>
+        </fieldset>
+        <div class="reveal" hidden>
+          <video data-src="/assets/clips/rio.mp4" poster="/assets/clips/rio.webp" width="854" height="480" muted loop playsinline aria-label="Trem dan mobil di kaki Gunung Sugarloaf, digambar seperti gravir kuno"></video>
+          <p class="stamp"><b>Rio de Janeiro</b> 1946</p>
+        </div>
+        <p class="verdict" role="status">Hanya satu jawaban yang cocok dengan ketiganya.</p>
+      </div>
+
+      <div class="case lantern-type" id="case-lantern" role="tabpanel" aria-labelledby="tab-lantern" data-answer="glass-6" hidden>
+        <ul class="evidence">
+          <li><img src="/assets/lantern/evidence-ferry.webp" width="72" height="72" alt="">Halcyon singgah di Pulau Kaca dan Pulau Abu, dari Lonceng Keenam sampai Ketujuh</li>
+          <li><img src="/assets/lantern/evidence-warden.webp" width="72" height="72" alt="">Anselm Rook, penjaga di Pulau Gelagah dan Pulau Kaca, dari Lonceng Ketiga sampai Keenam</li>
+          <li><img src="/assets/lantern/evidence-dish.webp" width="72" height="72" alt="">Pangsit jahe: dijual hangat di Pulau Lumut, Pulau Gelagah, dan Pulau Kaca, dari Lonceng Keenam sampai Kedelapan</li>
+        </ul>
+        <fieldset>
+          <legend>Pulau mana, dan lonceng keberapa?</legend>
+          <button type="button" data-pick="cinder-7" data-why="Halcyon cocok, tetapi Anselm Rook tidak pernah berjaga di Pulau Abu.">Pulau Abu, Lonceng Ketujuh</button>
+          <button type="button" data-pick="glass-6">Pulau Kaca, Lonceng Keenam</button>
+          <button type="button" data-pick="reed-4" data-why="Halcyon tidak singgah di Pulau Gelagah, dan tak ada yang menjual pangsit pada Lonceng Keempat.">Pulau Gelagah, Lonceng Keempat</button>
+          <button type="button" data-pick="glass-8" data-why="Pulaunya benar, loncengnya salah. Anselm Rook selesai berjaga setelah Lonceng Keenam.">Pulau Kaca, Lonceng Kedelapan</button>
+        </fieldset>
+        <div class="reveal" hidden>
+          <video data-src="/assets/clips/furnace.mp4" poster="/assets/clips/furnace.webp" width="854" height="480" muted loop playsinline aria-label="Boneka bekerja di tungku bata yang menyala di tepi laut pada malam hari"></video>
+          <p class="stamp"><b>Tungku Agung</b> Lonceng Keenam</p>
+        </div>
+        <p class="verdict" role="status">Hanya satu jawaban yang cocok dengan ketiganya.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="game veritas" id="veritas" aria-labelledby="veritas-title">
+    <div class="game-top">
+      <div class="game-copy">
+        <i class="pin" aria-hidden="true"></i>
+        <h3 id="veritas-title">Veritas Dispatch</h3>
+        <p>Seorang pemalsu berkeliaran di masa lalu, dan telegram di mejamu mengatakan bahwa kamulah agen yang akan menangkapnya. Buktinya adalah sejarah nyata, dari 1770 sampai 1969.</p>
+        <ul class="facts">
+          <li>101 kasus sepanjang dua abad</li>
+          <li>Fakta diambil dari Wikipedia dan Wikidata</li>
+          <li>Kasus harian gratis, sama untuk semua orang</li>
+          <li>Bahasa Inggris dan Spanyol</li>
+        </ul>
+        <p class="actions">
+          <a class="btn" href="#testers" data-join="veritas">Jadi penguji</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.cyqlelabs.veritasdispatch">Unduh di Google Play</a>
+          <a class="plain" href="/veritas-dispatch/privacy/">Kebijakan privasi</a>
+        </p>
+        <p class="note">Sedang dalam pengujian tertutup, jadi Google Play hanya membuka unduhan untuk penguji. Gratis, dengan iklan dan pembelian opsional.</p>
+      </div>
+      <div class="prints" data-prints>
+        <figure><video data-src="/assets/clips/venice.mp4" poster="/assets/clips/venice.webp" width="854" height="480" muted loop playsinline aria-label="Perahu di laguna di depan Venesia, digambar seperti gravir kuno"></video><figcaption>Venesia, 1859</figcaption></figure>
+        <figure><video data-src="/assets/clips/paris.mp4" poster="/assets/clips/paris.webp" width="854" height="480" muted loop playsinline aria-label="Sungai Seine dan Menara Eiffel, digambar seperti gravir kuno"></video><figcaption>Paris, 1901</figcaption></figure>
+        <figure><video data-src="/assets/clips/cairo.mp4" poster="/assets/clips/cairo.webp" width="854" height="480" muted loop playsinline aria-label="Trem dan menara masjid di Kairo, digambar seperti gravir kuno"></video><figcaption>Kairo, 1914</figcaption></figure>
+        <button type="button" class="next-print">Kota berikutnya</button>
+      </div>
+    </div>
+    <div class="shots" data-langs="es" role="region" aria-label="Cuplikan layar Veritas Dispatch">
+    <ul tabindex="0" aria-label="Cuplikan layar, geser ke samping">
+      <li><a href="/assets/veritas/1-havana.webp"><img src="/assets/veritas/1-havana-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Kartu pos Havana dengan cap Havana 1965, kedua jawaban ditandai benar"></a></li>
+      <li><a href="/assets/veritas/2-desk.webp"><img src="/assets/veritas/2-desk-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Meja dengan tiga dokumen: seorang kepala negara dan dua koran Washington"></a></li>
+      <li><a href="/assets/veritas/3-where-when.webp"><img src="/assets/veritas/3-where-when-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Pertanyaan Di mana? dan Kapan?, dengan wilayah pada label dan dekade pada prangko"></a></li>
+      <li><a href="/assets/veritas/4-witness.webp"><img src="/assets/veritas/4-witness-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Seorang saksi, penjaga pintu, membuat klaim tentang James Joyce yang bisa dibantah oleh bukti"></a></li>
+      <li><a href="/assets/veritas/5-routes.webp"><img src="/assets/veritas/5-routes-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Tiga rute ke perhentian berikutnya, masing-masing dengan harga atau risikonya"></a></li>
+      <li><a href="/assets/veritas/6-caught.webp"><img src="/assets/veritas/6-caught-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Berita koran bahwa si pemalsu ditangkap, dengan cap Tertangkap"></a></li>
+      <li><a href="/assets/veritas/7-telegram.webp"><img src="/assets/veritas/7-telegram-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Telegram pembuka kasus, di atas peta yang direntangi benang merah"></a></li>
+      <li><a href="/assets/veritas/8-panama.webp"><img src="/assets/veritas/8-panama-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Kartu pos Kota Panama dengan cap 1932"></a></li>
+    </ul>
+    <button type="button" class="prev" aria-label="Geser kembali">‹</button>
+    <button type="button" class="next" aria-label="Geser maju">›</button>
+  </div>
+  </article>
+
+  <article class="game lantern" id="lantern" aria-labelledby="lantern-title" data-band="night">
+    <div class="game-top">
+      <div class="game-copy">
+        <i class="pin" aria-hidden="true"></i>
+        <h3 id="lantern-title">The Lantern Isles</h3>
+        <p>Seseorang mencuri api kuno yang menyatukan Lantern Isles. Kamu penyala lentera yang diutus mengejar si pencuri, di dunia yang tampak seperti film boneka buatan tangan.</p>
+        <ul class="facts">
+          <li>80 kasus di 6 pulau, siang dan malam</li>
+          <li>Kasus harian gratis, sama untuk semua orang</li>
+          <li>Huruf besar dan halaman bantuan di setiap layar</li>
+          <li>Bahasa Inggris, Spanyol, Portugis, Prancis, Jerman, dan Italia</li>
+        </ul>
+        <p class="actions">
+          <a class="btn" href="#testers" data-join="lantern">Jadi penguji</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.cyqlelabs.lanternisles">Unduh di Google Play</a>
+          <a class="plain" href="/lantern-isles/privacy/">Kebijakan privasi</a>
+        </p>
+        <p class="note">Sedang dalam pengujian tertutup, jadi Google Play hanya membuka unduhan untuk penguji. Gratis, dengan iklan dan pembelian opsional.</p>
+      </div>
+      <div class="stage">
+        <div class="screen">
+          <video class="day" poster="/assets/clips/lighthouse-day.webp" width="854" height="480" muted loop playsinline aria-label="Pulau yang sama pada siang hari"></video>
+          <video class="night" poster="/assets/clips/lighthouse-night.webp" width="854" height="480" muted loop playsinline aria-label="Pulau yang sama pada malam hari"></video>
+        </div>
+        <img class="puppet fiddler" src="/assets/lantern/musician.webp" width="640" height="800" alt="" loading="lazy">
+        <img class="puppet postman" src="/assets/lantern/letter_carrier.webp" width="640" height="800" alt="" loading="lazy">
+        <div class="stage-tools">
+          <button type="button" class="lamp" aria-pressed="true"><i aria-hidden="true"></i><span>Padamkan lentera</span></button>
+          <div class="places" role="group" aria-label="Pilih tempat">
+            <button type="button" data-place="lighthouse" aria-pressed="true">Mercusuar Tua</button>
+            <button type="button" data-place="bottles" aria-pressed="false">Pekarangan Botol</button>
+            <button type="button" data-place="weathervanes" aria-pressed="false">Rumah Penunjuk Angin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shots wide" data-langs="es pt fr de it" role="region" aria-label="Cuplikan layar The Lantern Isles">
+    <ul tabindex="0" aria-label="Cuplikan layar, geser ke samping">
+      <li><a href="/assets/lantern/1-board.webp"><img src="/assets/lantern/1-board-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Desa pelabuhan saat senja, dengan kasus harian dan kasus berikutnya"></a></li>
+      <li><a href="/assets/lantern/2-arrive.webp"><img src="/assets/lantern/2-arrive-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Empat bukti dijepit di tali, di atas pertanyaan Pulau mana? dan Lonceng keberapa?"></a></li>
+      <li><a href="/assets/lantern/3-reveal.webp"><img src="/assets/lantern/3-reveal-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Rumah perahu di Pulau Gelagah terbuka, dengan jawaban yang sudah dinilai"></a></li>
+      <li><a href="/assets/lantern/4-question.webp"><img src="/assets/lantern/4-question-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Dua boneka saksi, penjaga pemandian dan pemusik, memberi pernyataan"></a></li>
+      <li><a href="/assets/lantern/5-false.webp"><img src="/assets/lantern/5-false-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Pernyataan tentang feri, dibantah dan ditandai salah"></a></li>
+      <li><a href="/assets/lantern/6-routes.webp"><img src="/assets/lantern/6-routes-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Tiga jalan keluar: gerobak cucian, tandu tertutup, dan terowongan limpahan"></a></li>
+      <li><a href="/assets/lantern/7-caught.webp"><img src="/assets/lantern/7-caught-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Si pencuri terpojok di dalam jala ikan sementara warga desa bersorak"></a></li>
+      <li><a href="/assets/lantern/8-collection.webp"><img src="/assets/lantern/8-collection-s.webp" width="854" height="480" loading="lazy" decoding="async" alt="Halaman koleksi, yang menghitung pulau yang dicapai siang dan malam"></a></li>
+    </ul>
+    <button type="button" class="prev" aria-label="Geser kembali">‹</button>
+    <button type="button" class="next" aria-label="Geser maju">›</button>
+  </div>
+  </article>
+</div>
+
+<article class="game prismfall" id="prismfall" aria-labelledby="prismfall-title">
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <div class="game-top">
+    <div class="game-copy">
+      <h2 id="prismfall-title">Prismfall</h2>
+      <p>Geser di mana saja untuk terbang. Kapalmu menembak sendiri. Bertahan hidup lima menit saat kawanan musuh mendekat, lalu kalahkan bosnya.</p>
+      <ul class="facts">
+        <li>5 senjata dan 6 kemampuan pasif, racikan baru setiap ronde</li>
+        <li>10 sektor, masing-masing lebih sulit dari sebelumnya</li>
+        <li>Bisa dimainkan offline, tanpa akun</li>
+        <li>Bahasa Indonesia dan enam bahasa lain</li>
+      </ul>
+      <p class="actions">
+        <a class="btn" href="#testers" data-join="prismfall">Jadi penguji</a>
+        <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.cyqlelabs.prismfall">Unduh di Google Play</a>
+        <a class="plain" href="/prismfall/privacy/">Kebijakan privasi</a>
+      </p>
+      <p class="note">Sedang dalam pengujian tertutup, jadi Google Play hanya membuka unduhan untuk penguji. Gratis, dengan iklan dan pembelian opsional.</p>
+    </div>
+    <p class="score" aria-hidden="true"><b>0</b>Gerakkan jari atau mouse untuk mengemudikan kapal</p>
+  </div>
+  <div class="shots" role="region" aria-label="Cuplikan layar Prismfall">
+    <ul tabindex="0" aria-label="Cuplikan layar, geser ke samping">
+      <li><a href="/assets/prismfall/1-swarm.webp"><img src="/assets/prismfall/1-swarm-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Kapal menembaki kawanan rapat bentuk neon, dengan kombo 26"></a></li>
+      <li><a href="/assets/prismfall/2-home.webp"><img src="/assets/prismfall/2-home-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Layar utama, dengan sektor 2, Violet Reach, siap dimainkan"></a></li>
+      <li><a href="/assets/prismfall/3-levelup.webp"><img src="/assets/prismfall/3-levelup-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Naik level: pilihan Power Core, Hull Plating, atau Arc Chain"></a></li>
+      <li><a href="/assets/prismfall/4-boss.webp"><img src="/assets/prismfall/4-boss-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Bos Hexcore menyerang di level 30"></a></li>
+      <li><a href="/assets/prismfall/5-hangar.webp"><img src="/assets/prismfall/5-hangar-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Hanggar dengan empat kapal: Shard, Halo, Viper, dan Aurora"></a></li>
+      <li><a href="/assets/prismfall/6-pass.webp"><img src="/assets/prismfall/6-pass-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Prism Pass dan tingkat hadiahnya"></a></li>
+      <li><a href="/assets/prismfall/7-results.webp"><img src="/assets/prismfall/7-results-s.webp" width="480" height="853" loading="lazy" decoding="async" alt="Sektor selesai, dengan waktu, kill, level, dan kombo terbaik"></a></li>
+    </ul>
+    <button type="button" class="prev" aria-label="Geser kembali">‹</button>
+    <button type="button" class="next" aria-label="Geser maju">›</button>
+  </div>
+</article>
+
+<section class="testers" id="testers" aria-labelledby="testers-title">
+  <div class="testers-copy">
+    <h2 id="testers-title">Jadi penguji</h2>
+    <p>Google baru mengizinkan kami membuka game baru untuk semua orang setelah 12 orang mengujinya selama 14 hari. Ikut, mainkan, dan beri tahu kami apa yang rusak.</p>
+    <ol>
+      <li>Kirimkan akun Google yang kamu pakai di Google Play.</li>
+      <li>Kami menambahkannya ke daftar penguji dan membalasmu.</li>
+      <li>Buka tautan game pilihanmu, terima, lalu instal dari Google Play.</li>
+    </ol>
+    <p>Mohon tetap ikut pengujian setidaknya dua minggu.</p>
+  </div>
+  <form id="join">
+    <img class="puppet lamplighter" src="/assets/lantern/lamplighter.webp" width="300" height="292" alt="" loading="lazy">
+    <div class="card">
+      <svg class="run" aria-hidden="true"><rect pathLength="100"/></svg>
+      <div class="ask">
+        <fieldset class="picks">
+          <legend>Game yang mana?</legend>
+          <label><input type="checkbox" name="game" value="Veritas Dispatch" data-game="veritas"><img src="/assets/veritas/icon.webp" width="64" height="64" alt="">Veritas Dispatch</label>
+          <label><input type="checkbox" name="game" value="The Lantern Isles" data-game="lantern"><img src="/assets/lantern/icon.webp" width="64" height="64" alt="">The Lantern Isles</label>
+          <label><input type="checkbox" name="game" value="Prismfall" data-game="prismfall"><img src="/assets/prismfall/icon.webp" width="64" height="64" alt="">Prismfall</label>
+        </fieldset>
+        <label class="field" for="account">Akun Google Play kamu</label>
+        <input id="account" name="account" type="email" autocomplete="email" required pattern="[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" maxlength="120" placeholder="name@gmail.com" aria-describedby="account-note join-status">
+        <p id="account-note" class="note">Kami memakai alamatmu hanya untuk pengujian. Kalau ingin dihapus, kirim email ke cyqlelabs@gmail.com.</p>
+        <p class="actions"><button class="btn" type="submit" disabled>Kirim permintaan</button></p>
+        <noscript><p>Formulir ini memerlukan JavaScript. Tanpa itu, kirim email ke cyqlelabs@gmail.com dan sebutkan game pilihanmu.</p></noscript>
+        <p id="join-status" role="status"></p>
+        <div class="listed">
+          <h3>Sudah ada di daftar?</h3>
+          <p>Buka tautanmu dengan akun Google yang sama.</p>
+          <p>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.veritasdispatch">Ikut menguji Veritas Dispatch</a>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.lanternisles">Ikut menguji The Lantern Isles</a>
+            <a href="https://play.google.com/apps/testing/com.cyqlelabs.prismfall">Ikut menguji Prismfall</a>
+          </p>
+        </div>
+      </div>
+      <div class="pass" hidden>
+        <p class="games"><img data-pass="veritas" src="/assets/veritas/icon.webp" width="64" height="64" alt="Veritas Dispatch"><img data-pass="lantern" src="/assets/lantern/icon.webp" width="64" height="64" alt="The Lantern Isles"><img data-pass="prismfall" src="/assets/prismfall/icon.webp" width="64" height="64" alt="Prismfall"></p>
+        <h3 tabindex="-1">Permintaan sudah kami terima</h3>
+        <p class="told"></p>
+        <p class="postmark"><span>CyqleLabs</span><time></time></p>
+        <button type="button" class="btn ghost again">Kirim permintaan lain</button>
+      </div>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p><a href="/id/#contact">Hubungi kami</a></p>
+  <p>Kebijakan privasi: <a href="/veritas-dispatch/privacy/">Veritas Dispatch</a>, <a href="/lantern-isles/privacy/">The Lantern Isles</a>, <a href="/prismfall/privacy/">Prismfall</a>.</p>
+  <p>Google Play adalah merek dagang Google LLC.</p>
+</footer>
+
+<dialog id="viewer" aria-label="Cuplikan layar">
+  <img alt="">
+  <p></p>
+  <button type="button" class="prev" aria-label="Cuplikan layar sebelumnya">‹</button>
+  <button type="button" class="next" aria-label="Cuplikan layar berikutnya">›</button>
+  <button type="button" class="close" aria-label="Tutup">×</button>
+</dialog>
+<script type="application/json" id="words">{"Solve a stop":"Pecahkan satu perhentian","Correct. A full case has three stops, and witnesses who lie.":"Benar. Satu kasus lengkap punya tiga perhentian, dan saksi yang berbohong.","See Veritas Dispatch":"Lihat Veritas Dispatch","See The Lantern Isles":"Lihat The Lantern Isles","Put out the lamps":"Padamkan lentera","Light the lamps":"Nyalakan lentera","Choose at least one game.":"Pilih setidaknya satu game.","Screenshot":"Cuplikan layar","Sending…":"Mengirim…","We will write to {account} when you are on the list.":"Kami akan mengirim email ke {account} setelah kamu masuk daftar.","Your request was not sent. Check your connection and try again, or write to {mail}.":"Permintaanmu tidak terkirim. Periksa koneksimu dan coba lagi, atau kirim email ke {mail}."}</script>
+</body>
+</html>

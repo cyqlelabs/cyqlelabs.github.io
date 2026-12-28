@@ -136,5 +136,8 @@
  "Send another request": "Enviar otra solicitud",
  "Sending…": "Enviando…",
  "We will write to {account} when you are on the list.": "Te escribiremos a {account} cuando estés en la lista.",
- "Your request was not sent. Check your connection and try again, or write to {mail}.": "Tu solicitud no se envió. Revisa tu conexión e inténtalo de nuevo, o escribe a {mail}."
+ "Your request was not sent. Check your connection and try again, or write to {mail}.": "Tu solicitud no se envió. Revisa tu conexión e inténtalo de nuevo, o escribe a {mail}.",
+ "Solve a case in Veritas Dispatch or The Lantern Isles, or fly into the swarm in Prismfall.": "Resuelve un caso en Veritas Dispatch o en Las Islas de los Faroles, o vuela hacia el enjambre en Prismfall.",
+ "Look closer. A magnifying glass over a lamplit harbour town shows the streets of an old map.": "Mira de cerca. Una lupa sobre un pueblo portuario iluminado por faroles muestra las calles de un mapa antiguo.",
+ "This form needs JavaScript. Without it, write to cyqlelabs@gmail.com and name your games.": "Este formulario necesita JavaScript. Sin él, escribe a cyqlelabs@gmail.com y di qué juegos quieres probar."
 }

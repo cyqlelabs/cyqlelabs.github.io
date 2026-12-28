@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://labs.cyqle.in/</loc></url>
+  <url><loc>https://labs.cyqle.in/es/</loc></url>
+  <url><loc>https://labs.cyqle.in/pt/</loc></url>
+  <url><loc>https://labs.cyqle.in/fr/</loc></url>
+  <url><loc>https://labs.cyqle.in/de/</loc></url>
+  <url><loc>https://labs.cyqle.in/it/</loc></url>
+  <url><loc>https://labs.cyqle.in/id/</loc></url>
   <url><loc>https://labs.cyqle.in/games/</loc></url>
+  <url><loc>https://labs.cyqle.in/es/games/</loc></url>
+  <url><loc>https://labs.cyqle.in/pt/games/</loc></url>
+  <url><loc>https://labs.cyqle.in/fr/games/</loc></url>
+  <url><loc>https://labs.cyqle.in/de/games/</loc></url>
+  <url><loc>https://labs.cyqle.in/it/games/</loc></url>
+  <url><loc>https://labs.cyqle.in/id/games/</loc></url>
   <url><loc>https://labs.cyqle.in/veritas-dispatch/privacy/</loc></url>
   <url><loc>https://labs.cyqle.in/lantern-isles/privacy/</loc></url>
   <url><loc>https://labs.cyqle.in/prismfall/privacy/</loc></url>
