@@ -1,4 +1,4 @@
-@font-face { font-family: Anybody; src: url(/assets/fonts/anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: Anybody; src: url(/assets/fonts/anybody.woff2) format("woff2"); font-weight: 850; font-stretch: 100% 118%; font-display: swap; }
 @font-face { font-family: Alegreya; src: url(/assets/fonts/alegreya-sans-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: Alegreya; src: url(/assets/fonts/alegreya-sans-extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: OldStandard; src: url(/assets/fonts/old-standard-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -12,7 +12,9 @@
   --gutter: clamp(20px, 5vw, 88px);
   --out: cubic-bezier(.16, 1, .3, 1);
   --go: var(--lamp); --go-ink: var(--ink); --corner: 999px;
+  --town: url(/assets/lantern/world.webp);
 }
+@media (max-width: 480px) { :root { --town: url(/assets/lantern/world-s.webp); } }
 
 *, ::before, ::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -44,14 +46,14 @@ section[id], article[id], .series { scroll-margin-top: 0; }
 
 /* ---- Bar and hero ---- */
 .bar { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px var(--gutter); }
-.mark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 850 1.5rem/1 Anybody, sans-serif; font-stretch: 112%; text-decoration: none; letter-spacing: -.01em; }
+.mark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 850 clamp(1.2rem, 6.6vw, 1.5rem)/1 Anybody, sans-serif; font-stretch: 112%; text-decoration: none; letter-spacing: -.01em; }
 .mark svg { width: 30px; color: var(--lamp); }
 .bar nav { display: flex; align-items: center; gap: 28px; margin-left: auto; }
 .bar nav a { white-space: nowrap; padding: 10px 0; text-decoration: none; font-weight: 800; text-shadow: 0 1px 8px rgb(8 20 24 / .7); }
 .bar nav a.solid { padding: 10px 20px; border-radius: 999px; background: var(--lamp); color: var(--ink); text-shadow: none; }
 @media (hover: hover) { .bar nav a:not(.solid):hover { text-decoration: underline; } }
 
-.hero { position: relative; height: 100svh; min-height: 640px; max-height: 1200px; overflow: hidden; background: linear-gradient(rgb(8 35 41 / .1) 50%, var(--deep)), url(/assets/lantern/world.webp) 44% 35% / cover, var(--deep); }
+.hero { position: relative; height: 100svh; min-height: 640px; max-height: 1200px; overflow: hidden; background: linear-gradient(rgb(8 35 41 / .1) 50%, var(--deep)), var(--town) 44% 35% / cover, var(--deep); }
 #lens { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; touch-action: pan-y; }
 .live #lens { opacity: 1; }
 .hero h1 { position: absolute; inset: 19% 0 auto; text-align: center; color: #ffe2a0; font: 900 min(calc(225vw / var(--line, 11)), 21rem)/.86 Londrina, sans-serif; text-shadow: 0 .02em .14em rgb(30 14 10 / .8); pointer-events: none; transition: opacity .7s; }
@@ -79,6 +81,7 @@ section[id], article[id], .series { scroll-margin-top: 0; }
 #tongues :focus-visible { outline-color: var(--petrol); }
 @media (hover: hover) { #tongues a:not([aria-current]):hover { background: #e2cd9d; } }
 html:not(.js) .tools { display: none; }
+@supports not selector(:popover-open) { .tools { display: none; } }
 
 /* ---- The gamebook series ---- */
 .series { position: relative; isolation: isolate; }
@@ -274,7 +277,7 @@ html:not(.js) .shots > button { display: none; }
 .listed a { padding: 10px 0; font-weight: 800; }
 
 footer { display: grid; gap: 8px; padding: 44px var(--gutter) 56px; background: var(--deep); }
-footer a { display: inline-block; padding: 6px 0; }
+footer a { display: inline-block; padding: 10px 0; }
 
 /* ---- Screenshot viewer ---- */
 #viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(4 16 20 / .94); color: #fdf3df; }

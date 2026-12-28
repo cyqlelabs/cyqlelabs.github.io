@@ -9,7 +9,7 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 export function startWheel(still) {
   const wheel = $('#wheel'), dial = $('.dial', wheel), root = document.documentElement;
   const games = $('[data-turn=night]', wheel);
-  const tall = matchMedia('(max-width: 760px), (orientation: portrait) and (max-width: 1100px)');
+  const tall = matchMedia('(orientation: portrait) and (max-width: 1100px), (max-width: 760px) and (min-height: 501px)');
   let turn = root.classList.contains('opening') ? FULL : 0, lean = 0, hand = null, chosen = null;
   let running = false, last = 0;
 

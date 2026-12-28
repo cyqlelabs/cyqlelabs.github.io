@@ -6,6 +6,7 @@ export const seen = new Set();
 export const sight = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (isIntersecting) seen.add(target); else seen.delete(target);
+    if (isIntersecting && target.dataset.poster) target.poster = target.dataset.poster;
     if (target.tagName === 'VIDEO') roll(target);
   }
 }, { rootMargin: '80px' });
