@@ -1,20 +1,12 @@
 // Becoming a tester: the form sends the request itself, and the page shows that it arrived.
+import { MAIL, send } from './post.js';
 import { burst, light } from './sparks.js';
 import { t } from './words.js';
 
 const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];
-const SERVICE = 'https://script.google.com/macros/s/AKfycbxUSCLKivOgODWU9QF1TipIuA8LYrTDIX6R3gpnz5p8I9TfW6zu-wlJV901y3AfbVDs/exec', MAIL = 'cyqlelabs@gmail.com';
 const root = document.documentElement;
 const wait = ms => new Promise(done => setTimeout(done, ms));
-
-/** Adds a request to the Google Sheet of testers. Rejects unless the sheet says that it has it. */
-async function send(request) {
-  // A string body goes out as plain text. A JSON content type would make the browser ask first, which Apps Script cannot answer.
-  const answer = await fetch(SERVICE, { method: 'POST', body: JSON.stringify(request), signal: AbortSignal.timeout(25000) });
-  const { ok, error } = await answer.json();
-  if (!ok) throw new Error(error);
-}
 
 /** Turns a card over, and changes its content while its edge faces the visitor. */
 async function turn(card, change) {

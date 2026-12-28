@@ -1,5 +1,6 @@
 import { splitTitle, startHero } from './hero.js';
 import { startJoin } from './join.js';
+import { roll, seen, setMotion, sight, still } from './motion.js';
 import { Swarm } from './swarm.js';
 import { t } from './words.js';
 
@@ -7,37 +8,6 @@ const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];
 const root = document.documentElement;
 root.classList.add('js');
-
-// ---- Motion: off when the system asks for less, or when the visitor pauses it -------------------
-const less = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = less.matches;
-const still = () => paused;
-const seen = new Set();
-const motionButton = $('.motion');
-
-const sight = new IntersectionObserver(entries => {
-  for (const { target, isIntersecting } of entries) {
-    if (isIntersecting) seen.add(target); else seen.delete(target);
-    if (target.tagName === 'VIDEO') roll(target);
-  }
-}, { rootMargin: '80px' });
-
-/** Plays a clip only while it is on screen, wanted and motion is on; its file loads at that moment. */
-function roll(video) {
-  if (seen.has(video) && !paused && !video.dataset.idle) {
-    if (!video.src && video.dataset.src) video.src = video.dataset.src;
-    if (video.src) video.play().catch(() => {});
-  } else video.pause();
-}
-
-function setMotion(off) {
-  paused = off;
-  root.dataset.motion = off ? 'off' : 'on';
-  $('span', motionButton).textContent = off ? t('Play motion') : t('Pause motion');
-  $$('video').forEach(roll);
-}
-motionButton.addEventListener('click', () => setMotion(!paused));
-less.addEventListener('change', () => setMotion(less.matches));
 
 // ---- The hero lens ------------------------------------------------------------------------------
 const lensCanvas = $('#lens'), worldButtons = $$('[data-world]');
@@ -81,7 +51,7 @@ let last = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
   last = now;
-  if (!paused && !document.hidden) {
+  if (!still() && !document.hidden) {
     if (hero && seen.has(lensCanvas)) hero.paint(dt);
     if (seen.has(swarmCanvas)) {
       steering -= dt;
@@ -116,7 +86,7 @@ $('.next-print').addEventListener('click', () => {
     pile.insertBefore(front, $('.next-print'));
     order();
     requestAnimationFrame(() => front.classList.remove('away'));
-  }, paused ? 0 : 320);
+  }, still() ? 0 : 320);
 });
 order();
 
@@ -199,7 +169,7 @@ function turn(to) {
 }
 for (const strip of $$('.shots')) {
   const list = $('ul', strip), links = $$('a', list);
-  const by = d => list.scrollBy({ left: d * list.clientWidth * 0.8, behavior: paused ? 'auto' : 'smooth' });
+  const by = d => list.scrollBy({ left: d * list.clientWidth * 0.8, behavior: still() ? 'auto' : 'smooth' });
   $('.prev', strip).addEventListener('click', () => by(-1));
   $('.next', strip).addEventListener('click', () => by(1));
   const ends = () => {
@@ -245,10 +215,10 @@ function string() {
 function pull() {
   const { top, height } = series.getBoundingClientRect();
   const done = Math.min(1, Math.max(0, (innerHeight * 0.62 - top) / height));
-  line.style.strokeDashoffset = paused ? 0 : length * (1 - Math.min(1, done * 1.25));
+  line.style.strokeDashoffset = still() ? 0 : length * (1 - Math.min(1, done * 1.25));
 }
 new ResizeObserver(string).observe(series);
 addEventListener('scroll', pull, { passive: true });
 
 startJoin(still);
-setMotion(paused);
+setMotion(still());
