@@ -1,8 +1,8 @@
-import { splitTitle, startHero } from './hero.js';
-import { startJoin } from './join.js';
-import { roll, seen, sight, still } from './motion.js';
-import { Swarm } from './swarm.js';
-import { t } from './words.js';
+import { splitTitle, startHero } from './hero.js?v=2';
+import { startJoin } from './join.js?v=2';
+import { roll, seen, sight, still } from './motion.js?v=2';
+import { Swarm } from './swarm.js?v=2';
+import { t } from './words.js?v=2';
 
 const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];

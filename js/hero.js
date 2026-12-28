@@ -1,8 +1,8 @@
 // The hero: one game's world fills the screen and a glass lens shows the next one. The headline is part of each world,
 // set in that game's own typeface, so it changes as the lens passes over it. Tapping the lens steps through.
-import { glass } from './glass.js';
-import { plain } from './plain.js';
-import { Swarm } from './swarm.js';
+import { glass } from './glass.js?v=2';
+import { plain } from './plain.js?v=2';
+import { Swarm } from './swarm.js?v=2';
 
 const FACES = [
   { font: '900 100px Londrina', fill: '#ffe2a0', shade: 'rgba(30,14,10,.75)' },

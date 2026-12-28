@@ -1,6 +1,6 @@
 // The contact form: the ring beside it fills as the form does, turns while the message is on its way, and closes when it arrived.
-import { MAIL, send } from './post.js';
-import { t } from './words.js';
+import { MAIL, send } from './post.js?v=2';
+import { t } from './words.js?v=2';
 
 const $ = (q, from = document) => from.querySelector(q);
 const wait = ms => new Promise(done => setTimeout(done, ms));
