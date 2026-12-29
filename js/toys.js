@@ -1,5 +1,5 @@
 // The two products, small enough to try on the page.
-import { t } from './words.js?v=4';
+import { t } from './words.js?v=5';
 
 const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];

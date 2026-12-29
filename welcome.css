@@ -23,9 +23,10 @@ html { font-size: max(100%, 50% + .37vw); }
 @media (max-width: 480px) { .wheel { --factory: url(/assets/welcome/factory-s.webp); } }
 .opening .wheel { --turn: 90deg; --open: 0; }
 .half { position: absolute; inset: 0; cursor: pointer; }
-.scene { position: absolute; inset: 0; }
+.scene { --depth: 16cqh; position: absolute; inset: 0; }
 .day { color: var(--petrol); }
-.day .scene { background: linear-gradient(transparent 82%, var(--mist)), var(--factory) 50% 100% / cover; }
+.day .scene { background: var(--factory) 50% 100% / cover; }
+.day::after { content: ""; position: absolute; inset: 82% 0 0; background: linear-gradient(transparent, var(--mist)); pointer-events: none; }
 .night { color: #fdf3df; clip-path: polygon(var(--x) var(--y),
   calc(var(--x) + var(--far) * sin(var(--at))) calc(var(--y) - var(--far) * cos(var(--at))),
   calc(var(--x) + var(--far) * sin(var(--at) + var(--step))) calc(var(--y) - var(--far) * cos(var(--at) + var(--step))),
@@ -55,10 +56,10 @@ html { font-size: max(100%, 50% + .37vw); }
 @media (hover: hover) { .dial:hover .knob circle { fill: #fff; } }
 
 /* ---- What the factory makes ---- */
-.made { background: linear-gradient(var(--mist), var(--sky) 30%); color: var(--petrol); }
+.made { overflow: clip; background: linear-gradient(var(--mist), var(--sky) 30%); color: var(--petrol); }
 .made :focus-visible { outline-color: var(--petrol); }
 .made > h2, .lab h2, .contact h2 { font: 850 clamp(min(2.7rem, 13.5vw), 5.4vw, 5.6rem)/.95 Anybody, sans-serif; letter-spacing: -.025em; }
-.made > h2 { padding: clamp(70px, 8vw, 130px) var(--gutter) 0; }
+.made > h2 { position: relative; z-index: 1; padding: clamp(36px, min(8vw, 11svh), 130px) var(--gutter) 0; }
 .product { position: relative; display: grid; align-items: center; }
 .about { display: grid; gap: 18px; justify-items: start; max-width: 34rem; }
 .about h3 { font: 850 clamp(2.2rem, 3.6vw, 3.6rem)/1 Anybody, sans-serif; font-stretch: 118%; letter-spacing: -.02em; }
@@ -67,9 +68,13 @@ html { font-size: max(100%, 50% + .37vw); }
 .try { display: grid; gap: 12px; justify-items: start; width: 100%; padding: 6px 0 12px; }
 .try p { font-weight: 800; }
 
-.cyqle { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 70px); padding-right: var(--gutter); }
-.cyqle .about { padding-block: clamp(30px, 4vw, 70px); }
-.cloud { position: relative; width: min(100%, 1500px); justify-self: end; }
+.cyqle { isolation: isolate; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 70px); padding-right: var(--gutter); }
+.cyqle .about { padding-block: clamp(10px, min(4vw, 3svh), 70px); }
+/* Two more clouds, cut from the same picture, far behind the desktop */
+.cyqle::before, .cyqle::after { content: ""; position: absolute; z-index: -2; width: var(--w); aspect-ratio: 4 / 3; background: url(/assets/welcome/cloud.webp) 10% 12.5% / 420%; -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); }
+.cyqle::before { --w: clamp(190px, 24vw, 420px); --depth: 150px; right: 3%; top: -4%; }
+.cyqle::after { --w: clamp(130px, 15vw, 260px); --depth: 210px; left: 47%; bottom: 6%; }
+.cloud { --depth: 34px; position: relative; z-index: -1; width: min(100%, 1500px, 108svh); justify-self: end; }
 .cloud img { width: 100%; height: auto; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); }
 .monitor { position: absolute; left: 33.9%; top: 28.5%; width: 32.9%; height: 24%; container-type: size; overflow: hidden; border-radius: 3%; background: #f7fbfe; color: var(--petrol); font-weight: 800; line-height: 1; }
 .monitor p { position: absolute; }
@@ -91,14 +96,15 @@ html { font-size: max(100%, 50% + .37vw); }
 [data-step="1"] .pointer { left: 52cqw; top: 40cqh; } [data-step="1"] .pointer svg { fill: var(--orange); }
 [data-step="2"] .pointer { left: 48cqw; top: 70cqh; transition-delay: .3s; }
 
-.factor { min-height: 46vw; background: #c9e5e1; }
-.robot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
-.factor .about { position: relative; margin: clamp(60px, 7vw, 110px) var(--gutter); max-width: min(34rem, 40vw); }
+.factor { min-height: 46vw; overflow: clip; background: #c9e5e1; }
+.line { --depth: 44px; position: absolute; inset: calc(var(--depth) * -1) 0; }
+.robot { width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
+.factor .about { position: relative; margin: clamp(36px, min(7vw, 8svh), 110px) var(--gutter); max-width: min(34rem, 40vw); }
 .asks { display: grid; gap: 8px; justify-items: start; }
 .asks button { min-height: 48px; padding: 8px 20px; border: 2px solid var(--petrol); border-radius: 999px; font-weight: 800; line-height: 1.15; text-align: left; transition: background-color .15s, color .15s; }
 .asks [aria-pressed=true] { background: var(--petrol); color: #fff; }
 @media (hover: hover) { .asks button:not([aria-pressed=true]):hover { background: rgb(255 255 255 / .55); } }
-.bubble { position: absolute; left: 77%; top: 7%; max-width: min(16ch, 20vw); padding: .7em .9em; border-radius: 26px; background: var(--petrol); color: #fff; font: 850 clamp(1.05rem, 1.6vw, 1.8rem)/1.15 Anybody, sans-serif; transform-origin: 0 100%; }
+.bubble { position: absolute; left: 77%; top: 12%; max-width: min(16ch, 20vw); padding: .7em .9em; border-radius: 26px; background: var(--petrol); color: #fff; font: 850 clamp(1.05rem, 1.6vw, 1.8rem)/1.15 Anybody, sans-serif; transform-origin: 0 100%; }
 .bubble::after { content: ""; position: absolute; left: 26px; top: calc(100% - 2px); width: 34px; height: 30px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .bubble:empty { display: none; }
 .talks { animation: pop .35s var(--out); }
@@ -107,7 +113,8 @@ html { font-size: max(100%, 50% + .37vw); }
 @keyframes word { from { opacity: 0; } }
 
 /* ---- The way into the games lab ---- */
-.lab { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); align-items: center; padding: clamp(80px, 9vw, 150px) var(--gutter); background: linear-gradient(var(--deep), var(--petrol)); }
+.lab { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); align-items: center; padding: clamp(80px, 9vw, 150px) var(--gutter); background: var(--deep); }
+.lab::before { --depth: 90px; content: ""; position: absolute; inset: calc(var(--depth) * -1) 0; z-index: -1; background: linear-gradient(rgb(8 35 41 / .9), rgb(8 35 41 / .66)), var(--town) 50% 40% / cover; }
 .lab-copy { display: grid; gap: 22px; justify-items: start; }
 .lab h2 { color: #ffe2a0; font: 900 clamp(3.4rem, 5.6vw, 6.4rem)/.86 Londrina, sans-serif; letter-spacing: 0; }
 .lab-copy p { max-width: 38ch; }
@@ -118,11 +125,11 @@ html { font-size: max(100%, 50% + .37vw); }
 @media (hover: hover) { .ports a:hover { text-decoration: underline; } .ports a:hover .port > * { transform: scale(1.14); } }
 
 /* ---- Contact: the ring fills as the form does ---- */
-.contact { --go: var(--petrol); --go-ink: #fff; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); padding: clamp(80px, 9vw, 140px) var(--gutter); background: var(--orange); color: var(--ink); }
+.contact { --go: var(--petrol); --go-ink: #fff; position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); padding: clamp(36px, min(9vw, 6svh), 140px) var(--gutter); background: var(--orange); color: var(--ink); }
 .contact :focus-visible { outline-color: var(--petrol); }
-.contact-copy { display: grid; gap: 22px; align-content: start; }
+.contact-copy { position: sticky; top: clamp(24px, 8svh, 90px); display: grid; gap: 22px; align-self: start; }
 .contact-copy p { max-width: 32ch; font-size: 1.12em; }
-.orbit { width: min(100%, 400px); margin-top: 20px; }
+.orbit { --depth: 26px; width: min(100%, 400px, 46svh); margin-top: 20px; }
 .orbit .ring { stroke: rgb(35 21 9 / .2); }
 .orbit .done { fill: none; stroke: var(--petrol); stroke-width: 26; stroke-dasharray: calc(var(--filled, 0) * 101) 101; transform: rotate(-90deg); transition: stroke-dasharray .6s var(--out); }
 .orbit .knob { transform: rotate(calc(var(--filled, 0) * 360deg)); transition: transform .6s var(--out); }
@@ -143,11 +150,12 @@ html { font-size: max(100%, 50% + .37vw); }
 .topics label:has(:checked) { background: var(--petrol); color: #fff; }
 .topics label:has(:focus-visible) { outline: 3px solid var(--petrol); outline-offset: 3px; }
 #write :is(textarea, .pair input) { width: 100%; min-height: 56px; padding: 12px 18px; border: 2px solid #7d979c; border-radius: 12px; background: #fff; color: inherit; font: inherit; }
-#write textarea { display: block; resize: vertical; margin-bottom: -6px; }
+#write textarea { display: block; height: clamp(84px, 18svh, 210px); resize: vertical; margin-bottom: -6px; }
 #write :is(textarea, .pair input):focus { border-color: var(--petrol); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .trap { position: absolute; left: -9999px; }
 #write [type=submit] { justify-self: start; }
+#email-note { order: 1; }
 #write-status { font-weight: 800; color: #a4230f; }
 #write-status:empty { display: none; }
 .sent { display: grid; gap: 18px; justify-items: start; align-content: center; min-height: 380px; }
@@ -157,14 +165,32 @@ html { font-size: max(100%, 50% + .37vw); }
 
 .ways { display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 800; }
 
+/* ---- Depth: the pictures pass more slowly than the words and buttons on them (see pass in home.css) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wheel, .cyqle, .factor, .lab, .contact { view-timeline: --pass; }
+    .scene, .cyqle::before, .cyqle::after, .cloud, .line, .lab::before, .orbit { animation: pass linear both; animation-timeline: --pass; }
+    .sending .orbit { animation: orbit 1s linear infinite, pass linear both; animation-timeline: auto, --pass; }
+  }
+}
+
 @media (max-width: 1240px) { .bar nav { gap: 20px; } }
-@media (max-width: 900px) {
-  .bar nav { padding: 6px; }
+/* In one column, a product's picture lies behind its name and its buttons, so that they share the screen. The rest follows. */
+@media (max-width: 900px) { .bar nav { padding: 6px; } }
+@media (max-width: 900px) and (min-height: 501px), (max-width: 900px) and (orientation: portrait) {
   .cyqle, .lab, .contact { grid-template-columns: minmax(0, 1fr); }
-  .cyqle { padding: 0 var(--gutter) 40px; gap: 0; }
-  .cyqle .about { padding-block: 0; }
-  .cloud { margin: -4% calc(var(--gutter) * -1) -6%; }
-  .orbit { display: none; }
+  .cyqle { --w: clamp(300px, min(132vw, 74svh), 780px); padding: 14px var(--gutter) 56px; gap: 12px; }
+  .cyqle .about, .factor .about { display: contents; }
+  .about :is(.lead + p, .actions) { order: 3; }
+  .cloud { --depth: 20px; order: 1; justify-self: center; width: var(--w); margin: calc(var(--w) * -.2) -50vw calc(var(--w) * -.35); }
+  .cyqle .try { order: 2; justify-items: center; padding-bottom: 30px; text-align: center; }
+  .cyqle .try p { max-width: 30ch; }
+  .cyqle::before { right: -10%; top: 1%; } .cyqle::after { left: -6%; bottom: 12%; }
+
+  .contact { padding-inline: calc(var(--gutter) * .6); gap: 20px; }
+  .contact-copy { position: static; grid-template-columns: minmax(0, 1fr) clamp(84px, 25vw, 190px); gap: 8px 14px; padding-inline: calc(var(--gutter) * .4); }
+  .contact-copy p { max-width: none; font-size: .97em; line-height: 1.28; }
+  .orbit { --depth: 14px; grid-area: 1 / 2 / 3; align-self: center; width: 100%; margin: 0; }
 }
 /* A tall screen has the day above the night, and the dial at the thumb */
 @media (orientation: portrait) and (max-width: 1100px), (max-width: 760px) and (min-height: 501px) {
@@ -175,13 +201,19 @@ html { font-size: max(100%, 50% + .37vw); }
   .say h2 { font-size: min(9.6cqw, 5.4cqh); max-width: none; } .night .say h2 { font-size: min(13cqw, 7cqh); max-width: calc(100% - var(--dial) / 2); }
   .say p { max-width: 30ch; font-size: clamp(1rem, 2.2cqw, 1.4rem); }
 }
-@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
-  .factor { min-height: 0; }
-  .factor .about { max-width: none; margin-block: 40px 74vw; transition: margin .35s var(--out); }
-  .factor:has(.bubble:not(:empty)) .about { margin-bottom: calc(74vw + 12.5rem); }
-  .bubble { left: auto; right: var(--gutter); top: auto; bottom: calc(70vw + 14px); max-width: min(24ch, 100% - 2 * var(--gutter)); font-size: min(1.25rem, 5.4vw); }
-  .bubble::after { left: 40%; }
-  .robot { inset: auto 0 0; height: 70vw; object-position: 100% 100%; }
+@media (max-width: 900px) and (min-height: 501px), (max-width: 900px) and (orientation: portrait) {
+  /* --tall is the height of the robot's picture. Its head is at 61% of the width, and the questions lie over its desk. */
+  .factor { --tall: max(62vw, min(62svh, 600px)); isolation: isolate; align-items: start; justify-items: start; grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: 0; padding: 40px var(--gutter) 56px; }
+  .factor .try { display: contents; }
+  .factor .try > p { grid-area: 3 / 1; align-self: center; max-width: 34vw; line-height: 1.3; }
+  .factor .asks { grid-row: 4; }
+  .factor .lead + p { grid-row: 5; margin-top: 10px; } .factor .actions { grid-row: 6; }
+  .line { --depth: 16px; grid-area: 3 / 1; position: relative; inset: auto; z-index: -1; width: 100%; height: calc(.5 * var(--tall)); }
+  .robot { position: absolute; left: min(0px, calc(68vw - 1.094 * var(--tall)) - var(--gutter)); top: calc(-.1 * var(--tall)); width: auto; max-width: none; height: var(--tall); -webkit-mask: linear-gradient(transparent, #000 16%, #000 86%, transparent); mask: linear-gradient(transparent, #000 16%, #000 86%, transparent); }
+  .bubble { left: -6px; top: 50%; max-width: 48vw; padding: .65em .8em; border-radius: 20px; font-size: clamp(.95rem, 4.3vw, 1.7rem); translate: 0 -50%; transform-origin: 100% 60%; }
+  .bubble::after { left: calc(100% - 3px); top: 54%; width: 22px; height: 22px; clip-path: polygon(0 0, 100% 40%, 0 100%); }
+  .factor:has(.bubble:not(:empty)) .try > p { visibility: hidden; }
+  .asks button:not([aria-pressed=true]) { background: rgb(240 249 247 / .94); }
 }
 @media (max-width: 760px) and (max-height: 720px) { .say p { display: none; } }
 /* A phone on its side: day and night stay side by side, and everything fits above the fold */
@@ -192,6 +224,25 @@ html { font-size: max(100%, 50% + .37vw); }
   .say { top: 80px; gap: 10px; }
   .say h2 { font-size: min(4.6cqw, 10cqh); } .night .say h2 { font-size: min(5.8cqw, 13cqh); }
   .say p { display: none; }
+  .made > h2 { padding-top: 24px; font-size: 2.2rem; }
+  .cyqle, .factor { align-items: start; }
+  .product .about { gap: 10px; padding-top: 14px; }
+  .about :is(.lead + p, .actions) { order: 1; }
+  .about h3 { font-size: 1.9rem; }
+  .cloud { width: min(100%, 112svh); margin: -9vw 0 -4vw; }
+  .factor .about { margin-block: 20px 40px; }
+  .factor .try { gap: 8px; padding: 0; } .asks button { min-height: 44px; padding-block: 5px; }
+  .line { --depth: 16px; inset: -16px 0 auto; height: calc(100svh + 32px); }
+  .robot { -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+  .bubble { left: 74%; max-width: 24vw; font-size: 1rem; }
+  .lab { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 28px; padding-block: 30px; }
+  .lab h2 { font-size: 2.6rem; }
+  .contact { padding-block: 24px; }
+  .contact-copy { top: 16px; gap: 10px; } .contact-copy p { font-size: 1em; line-height: 1.35; }
+  .contact h2 { font-size: 2.2rem; } .orbit { width: 38svh; margin-top: 6px; }
+  #write { padding: 16px 20px; } #write .ask { gap: 9px; } #write :is(.field, legend) { margin-bottom: 5px; }
+  #write .topics legend { width: auto; margin: 11px 10px 0 0; } .topics label { min-height: 48px; }
+  #write textarea { height: 62px; min-height: 0; } #write .pair input { min-height: 48px; padding-block: 6px; }
 }
 @media (max-width: 480px) {
   /* The text reaches the highest cloud here, so the sky covers it */
@@ -200,8 +251,10 @@ html { font-size: max(100%, 50% + .37vw); }
 }
 @media (max-width: 560px) {
   .bar .tools button { min-width: 48px; min-height: 48px; }
-  .pair { grid-template-columns: 1fr; }
-  #write { margin-inline: calc(var(--gutter) * -.4); }
+  .contact { padding-top: 22px; gap: 14px; } #write { padding: 14px 18px; } #write .ask { gap: 9px; }
+  #write :is(.field, legend) { margin-bottom: 4px; line-height: 1.3; } #write .note { line-height: 1.25; } #write textarea { height: clamp(68px, 13svh, 140px); }
+  .topics label { min-height: 48px; padding-inline: 20px; }
+  .pair { grid-template-columns: 2fr 3fr; gap: 10px; } #write :is(textarea, .pair input) { min-height: 50px; padding: 10px 14px; }
   #write [type=submit], .lab .btn { width: 100%; }
   .port { border-width: 5px; } .ports a { font-size: .9em; }
 }

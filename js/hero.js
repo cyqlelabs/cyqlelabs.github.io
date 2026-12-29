@@ -1,8 +1,8 @@
 // The hero: one game's world fills the screen and a glass lens shows the next one. The headline is part of each world,
 // set in that game's own typeface, so it changes as the lens passes over it. Tapping the lens steps through.
-import { glass } from './glass.js?v=4';
-import { plain } from './plain.js?v=4';
-import { Swarm } from './swarm.js?v=4';
+import { glass } from './glass.js?v=5';
+import { plain } from './plain.js?v=5';
+import { Swarm } from './swarm.js?v=5';
 
 const FACES = [
   { font: '900 100px Londrina', fill: '#ffe2a0', shade: 'rgba(30,14,10,.75)' },
@@ -46,7 +46,7 @@ export async function startHero(canvas, { still, title, onWorld }) {
     sheet.width = box.w; sheet.height = box.h;
     const tall = box.h > box.w, lines = tall ? splitTitle(title) : [title];
     const wide = box.w * (tall ? 0.86 : 0.88), top = box.h * (tall ? 0.255 : 0.42);
-    const most = box.h * (tall ? 0.15 : 0.44);
+    const most = tall ? box.h * 0.15 : Math.min(box.h * 0.44, top - 66 * box.dpr); // below the bar
     g.textBaseline = 'alphabetic'; g.fillStyle = face.fill; g.shadowColor = face.shade;
     let y = top;
     for (const line of lines) {

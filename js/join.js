@@ -1,7 +1,7 @@
 // Becoming a tester: the form sends the request itself, and the page shows that it arrived.
-import { MAIL, send } from './post.js?v=4';
-import { burst, light } from './sparks.js?v=4';
-import { t } from './words.js?v=4';
+import { MAIL, send } from './post.js?v=5';
+import { burst, light } from './sparks.js?v=5';
+import { t } from './words.js?v=5';
 
 const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];

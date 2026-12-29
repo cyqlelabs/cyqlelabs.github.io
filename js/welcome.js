@@ -1,8 +1,8 @@
-import { seen, sight, still } from './motion.js?v=4';
-import { Swarm } from './swarm.js?v=4';
-import { startCall, startTakeover } from './toys.js?v=4';
-import { startWheel } from './wheel.js?v=4';
-import { startWrite } from './write.js?v=4';
+import { seen, sight, still } from './motion.js?v=5';
+import { Swarm } from './swarm.js?v=5';
+import { startCall, startTakeover } from './toys.js?v=5';
+import { startWheel } from './wheel.js?v=5';
+import { startWrite } from './write.js?v=5';
 
 document.documentElement.classList.add('js');
 

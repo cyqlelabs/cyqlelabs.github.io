@@ -1,8 +1,8 @@
-import { splitTitle, startHero } from './hero.js?v=4';
-import { startJoin } from './join.js?v=4';
-import { roll, seen, sight, still } from './motion.js?v=4';
-import { Swarm } from './swarm.js?v=4';
-import { t } from './words.js?v=4';
+import { splitTitle, startHero } from './hero.js?v=5';
+import { startJoin } from './join.js?v=5';
+import { roll, seen, sight, still } from './motion.js?v=5';
+import { Swarm } from './swarm.js?v=5';
+import { t } from './words.js?v=5';
 
 const $ = (q, from = document) => from.querySelector(q);
 const $$ = (q, from = document) => [...from.querySelectorAll(q)];
@@ -32,16 +32,16 @@ lensCanvas.addEventListener('webglcontextlost', () => { hero = null; $('#hero').
 const swarmCanvas = $('#swarm'), arcade = $('#prismfall'), score = $('.score b');
 const swarm = new Swarm(swarmCanvas, { crowd: 60 });
 const fitSwarm = () => {
-  const { width, height } = arcade.getBoundingClientRect(), k = Math.min(1, 1500 / Math.max(width, height));
+  const { offsetWidth: width, offsetHeight: height } = swarmCanvas, k = Math.min(1, 1500 / Math.max(width, height));
   swarm.resize(Math.round(width * k), Math.round(height * k), k * (width < 700 ? 0.62 : 0.9));
-  const a = arcade.getBoundingClientRect(), s = $('.score').getBoundingClientRect();
+  const a = swarmCanvas.getBoundingClientRect(), s = $('.score').getBoundingClientRect();
   swarm.home = { x: (s.left - a.left + s.width / 2) / width, y: (s.top - a.top + s.height * 0.45) / height, w: s.width * 0.7 / width, h: s.height * 0.6 / height };
   swarm.draw();
 };
 new ResizeObserver(fitSwarm).observe(arcade);
 sight.observe(swarmCanvas);
 let steering = 0;
-arcade.addEventListener('pointermove', e => {
+for (const move of ['pointerdown', 'pointermove']) arcade.addEventListener(move, e => {
   const r = swarmCanvas.getBoundingClientRect();
   swarm.target = { x: (e.clientX - r.left) / r.width * swarm.w, y: (e.clientY - r.top) / r.height * swarm.h };
   steering = 3;

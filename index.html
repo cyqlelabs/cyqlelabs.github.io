@@ -97,10 +97,10 @@ setTimeout(() => document.documentElement.classList.remove('opening'), 3000);
 <link rel="preload" href="/assets/welcome/factory-s.webp" as="image" media="(max-width: 480px)" fetchpriority="high">
 <link rel="preload" href="/assets/lantern/world.webp" as="image" media="(min-width: 481px)" fetchpriority="low">
 <link rel="preload" href="/assets/lantern/world-s.webp" as="image" media="(max-width: 480px)" fetchpriority="low">
-<link rel="stylesheet" href="/home.css?v=4">
-<link rel="stylesheet" href="/welcome.css?v=4">
+<link rel="stylesheet" href="/home.css?v=5">
+<link rel="stylesheet" href="/welcome.css?v=5">
 <link rel="prefetch" href="/games/">
-<script type="module" src="/js/welcome.js?v=4"></script>
+<script type="module" src="/js/welcome.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#software">Skip to the software</a>
@@ -184,7 +184,10 @@ setTimeout(() => document.documentElement.classList.remove('opening'), 3000);
   </article>
 
   <article class="product factor" aria-labelledby="factor-title">
-    <img class="robot" src="/assets/welcome/robot.webp" width="1664" height="928" alt="" loading="lazy" decoding="async">
+    <div class="line">
+      <img class="robot" src="/assets/welcome/robot.webp" width="1664" height="928" alt="" loading="lazy" decoding="async">
+      <p class="bubble" role="status"></p>
+    </div>
     <div class="about">
       <h3 id="factor-title">Factor</h3>
       <p class="lead">An AI agent that lives on your machine</p>
@@ -199,7 +202,6 @@ setTimeout(() => document.documentElement.classList.remove('opening'), 3000);
       </div>
       <p class="actions"><a class="btn" href="https://fctr.app">Go to fctr.app</a> <span class="note">Open source, MIT licence</span></p>
     </div>
-    <p class="bubble" role="status"></p>
   </article>
 </section>
 
